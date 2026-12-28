@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkBuddy Hub · 安妈的小记录</title>
+<style>
+  :root { --bg:#FBF7F3; --ink:#2B2622; --ink2:#5C534B; --brand:#D4453A; --line:#E2D5C9; --card:#FFFFFF; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font-family: "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+         line-height:1.7; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 56px 24px 72px; }
+  .brand { color:var(--brand); font-weight:600; letter-spacing:.08em; font-size:15px; }
+  h1 { font-size: 34px; margin: 14px 0 8px; letter-spacing:.01em; }
+  .sub { color:var(--ink2); margin: 0 0 40px; font-size:15px; }
+  .card { display:block; background:var(--card); border:1px solid var(--line); border-radius:18px;
+          padding:28px 28px 24px; margin: 0 0 20px; text-decoration:none; color:inherit;
+          box-shadow: 0 2px 10px rgba(43,38,34,.04); transition: box-shadow .18s, transform .18s; }
+  a.card:hover { box-shadow: 0 8px 26px rgba(43,38,34,.09); transform: translateY(-2px); }
+  .card.soon { opacity:.62; }
+  .tag { display:inline-block; font-size:12px; color:var(--brand); border:1px solid #F0C9C3;
+         background:#FDF3F1; border-radius:999px; padding:2px 10px; margin-bottom:10px; }
+  .card.soon .tag { color:var(--ink2); border-color:var(--line); background:#F5F0EA; }
+  .card h2 { font-size:22px; margin:0 0 8px; }
+  .card p { margin:0; color:var(--ink2); font-size:14.5px; }
+  .go { margin-top:16px; font-size:14px; color:var(--brand); font-weight:600; }
+  .note { margin-top:44px; color:var(--ink2); font-size:13px; border-top:1px solid var(--line); padding-top:18px; }
+  .note code { background:#F3ECE5; padding:1px 6px; border-radius:5px; font-size:12.5px; }
+  .note a { color:var(--brand); text-decoration:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">安妈的小记录</div>
+  <h1>WorkBuddy Hub</h1>
+  <p class="sub">自建专家、技能、应用与连接器的集中存放处，一个项目一个目录。</p>
+
+  <a class="card" href="./experts/">
+    <span class="tag">专家 · Experts</span>
+    <h2>专家目录</h2>
+    <p>家庭保险大管家：入口页、交互演示、专家包下载与安装说明，都在各自目录里。</p>
+    <div class="go">进入专家目录 →</div>
+  </a>
+
+  <div class="card soon">
+    <span class="tag">技能 · Skills</span>
+    <h2>独立技能</h2>
+    <p>整理中。</p>
+  </div>
+
+  <div class="card soon">
+    <span class="tag">应用 · Apps</span>
+    <h2>应用与页面</h2>
+    <p>整理中。</p>
+  </div>
+
+  <div class="card soon">
+    <span class="tag">连接器 · Connectors</span>
+    <h2>连接器配置</h2>
+    <p>整理中。</p>
+  </div>
+
+  <div class="note">
+    仓库说明与目录约定见 <a href="https://github.com/Chris-Thinking/workbuddy-hub">README</a>。
+    <br>© 安妈的小记录 · 保留所有权利。
+  </div>
+</div>
+</body>
+</html>
