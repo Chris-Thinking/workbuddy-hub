@@ -1,0 +1,63 @@
+{
+  "name": "my-policy-keeper",
+  "version": "1.4.2",
+  "description": "Family insurance policy keeper: guides first-time setup (folder, policy upload, ledger, printable PDF, dashboard page built from the latest online demo with a bundled fallback copy), updates the dashboard page from that online demo without touching user data, and reads, logs, edits, queries policies and regenerates the printable summary PDF.",
+  "author": {
+    "name": "安妈的小记录"
+  },
+  "agents": [
+    "./agents/my-policy-keeper.md"
+  ],
+  "skills": [
+    "./skills/policy-keeper"
+  ],
+  "expertType": "agent",
+  "agentName": "my-policy-keeper",
+  "displayName": {
+    "en": "Family Insurance Steward",
+    "zh": "家庭保险大管家"
+  },
+  "profession": {
+    "en": "Family Policy Ledger Keeper",
+    "zh": "家庭保单台账管理师"
+  },
+  "displayDescription": {
+    "en": "Guides setup, logs policies from documents into the ledger, edits entries, answers coverage questions, updates the dashboard from the latest demo, and syncs the printable PDF.",
+    "zh": "装好先带你初始化，传保单自动录入清单，改保单、查保费保额、更新页面、同步打印版，全家保障管明白。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "08-FinanceInvestment",
+  "defaultInitPrompt": {
+    "zh": "帮我初始化家庭保单管理工作台",
+    "en": "Help me set up the family policy workbench"
+  },
+  "plugin": "my-policy-keeper",
+  "tags": [
+    {
+      "en": "Policy Logging",
+      "zh": "保单录入"
+    },
+    {
+      "en": "Coverage Inquiry",
+      "zh": "保障查询"
+    },
+    {
+      "en": "Ledger Sync",
+      "zh": "台账同步"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Help me set up the family policy workbench",
+      "zh": "帮我初始化家庭保单管理工作台"
+    },
+    {
+      "en": "I just uploaded new policies to the Family Policies folder. Log them into the policy ledger and update the printable PDF.",
+      "zh": "「家庭保单」文件夹里我刚传了新保单，帮我录入《保单清单》并同步打印版"
+    },
+    {
+      "en": "How much premium will I pay in the next 12 months? List it by month and tell me which policies.",
+      "zh": "未来 12 个月要交多少保费？按月列出来，并告诉我是哪几张保单"
+    }
+  ]
+}
