@@ -5,13 +5,13 @@
 ## 链接
 
 - 仓库目录：https://github.com/Chris-Thinking/workbuddy-hub/tree/main/experts/my-policy-keeper
-- 专家入口页（GitHub Pages）：https://chris-thinking.github.io/workbuddy-hub/experts/my-policy-keeper/
-- 交互演示（GitHub Pages）：https://chris-thinking.github.io/workbuddy-hub/experts/my-policy-keeper/demo.html
+- 专家入口页（Cloudflare Pages）：https://workbuddy-hub.pages.dev/experts/my-policy-keeper/
+- 交互演示（Cloudflare Pages）：https://workbuddy-hub.pages.dev/experts/my-policy-keeper/demo.html
 - 备用镜像（jsDelivr）：https://cdn.jsdelivr.net/gh/Chris-Thinking/workbuddy-hub@main/experts/my-policy-keeper/demo.html
-- 专家包下载：[`my-policy-keeper.zip`](./my-policy-keeper.zip)（v1.4.2，约 0.5 MB）
+- 专家包下载：[`my-policy-keeper.zip`](./my-policy-keeper.zip)（v1.4.3，约 0.5 MB）
 - 安装说明：[`专家包安装与试用说明.md`](./专家包安装与试用说明.md)
 
-> GitHub Pages 地址需在仓库 `Settings → Pages` 里选择 `Deploy from a branch`、分支 `main`、目录 `/ (root)` 后生效。页面之间全部是相对链接，在本机直接打开 `index.html` 也能正常跳转。
+> 主站 `https://workbuddy-hub.pages.dev/` 为 Cloudflare Pages，对应仓库 `Chris-Thinking/workbuddy-hub` 的 `main` 分支根目录。页面之间全部是相对链接，在本机直接打开 `index.html` 也能正常跳转。
 
 ## 目录文件
 
@@ -30,7 +30,7 @@
 
 ## 更新方式
 
-- 更新演示：直接替换本目录的 `demo.html` 并提交到 `main`，GitHub Pages 约 1 分钟内生效。
+- 更新演示：直接替换本目录的 `demo.html` 并提交到 `main`，约 1 分钟内生效。
 - 更新专家包：覆盖同名 zip 与安装说明，并同步更新 `index.html` 里的版本号。
 
 ## 版权

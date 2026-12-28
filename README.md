@@ -15,9 +15,9 @@ WorkBuddy 个人资源库：集中存放我自建的专家、技能、应用与�
 
 | 分类 | 项目 | 入口 | 演示 |
 |---|---|---|---|
-| `experts/` | 家庭保单管理工作台（家庭保险大管家）v1.4.2 | [experts/my-policy-keeper/](./experts/my-policy-keeper/) | [demo.html](./experts/my-policy-keeper/demo.html) |
+| `experts/` | 家庭保单管理工作台（家庭保险大管家）v1.4.3 | [experts/my-policy-keeper/](./experts/my-policy-keeper/) | [demo.html](./experts/my-policy-keeper/demo.html) |
 
-- 在线入口（GitHub Pages，开启后生效）：https://chris-thinking.github.io/workbuddy-hub/experts/my-policy-keeper/
+- 在线入口（Cloudflare Pages）：https://workbuddy-hub.pages.dev/experts/my-policy-keeper/
 - 交互演示备用镜像（jsDelivr）：https://cdn.jsdelivr.net/gh/Chris-Thinking/workbuddy-hub@main/experts/my-policy-keeper/demo.html
 
 ## 约定
