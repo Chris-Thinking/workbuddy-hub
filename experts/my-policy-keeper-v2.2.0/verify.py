@@ -240,13 +240,13 @@ with tempfile.TemporaryDirectory() as d:
     r=subprocess.run([sys.executable,str(skill/"scripts/validate_import.py"),str(cand),"--existing",str(ex)],capture_output=True,text=True)
     check("CLI混合批次只返回合格记录及拒绝原因",r.returncode==3 and json.loads(r.stdout)["acceptedCount"]==1 and json.loads(r.stdout)["rejectedCount"]==1)
     browser("演示：四个视图、分页、品牌、成员筛选、打印摘要",demo,[],"""
-        verify(rows.length===16 && document.querySelectorAll('.kpi').length===4 && body().includes('安妈的小记录'))
+        verify(rows.length===16 && document.querySelectorAll('.kpi').length===4 && body().includes('安妈的小记录'));verify(body().includes('已收录保单')&&body().includes('当前每年保费预算')&&body().includes('月均保费预算')&&body().includes('未来12个月预计缴费')&&body().includes('保单清单')&&!body().includes('合同缴费期内年化'))
         verify(document.querySelectorAll('#list tbody tr').length===10);click('下一页');verify(document.querySelectorAll('#list tbody tr').length===6)
         click('林晓薇');verify(filterRows().some(p=>p.主险被保人.includes('、')))
         click('清空筛选');click('缴费计划');verify(body().includes('未来 12 个月缴费日历')&&document.querySelector('.month.has'))
         click('结构分析');verify(document.querySelector('.donut svg')&&body().includes('结构速读'))
-        click('保单重要日期');verify(body().includes('合同计划缴费'))
-        click('保单台账');click('查看');verify(body().includes('示例记录'));
+        click('保单重要日期');verify(body().includes('预计缴费'))
+        click('保单清单');click('查看');verify(body().includes('示例记录'));
         const link=document.querySelector('dialog a');verify(link.textContent==='查看 / 下载电子保单（PDF）' && link.download==='示例电子保单-仅演示.pdf' && atob(link.href.split(',')[1]).startsWith('%PDF-'),'demo PDF');
         click('关闭')
         window.dispatchEvent(new Event('beforeprint'));verify(document.getElementById('print').textContent.includes('按险种年度保费'))
@@ -283,11 +283,11 @@ with tempfile.TemporaryDirectory() as d:
     assert vi.validate(fixture)["ok"]
     browser("正式模拟：已缴费期满排除、币种分图、正确原件链接、打印",page,fixture,"""
         verify(rows.length===5&&body().includes('CNY 6,700.00')&&body().includes('USD 99.00'))
-        verify(body().includes('已到缴费期满 1 条'))
+        verify(body().includes('1 份缴费期已满'))
         click('缴费计划');verify(document.querySelectorAll('.chart svg').length===2,'separate currencies')
         verify(document.querySelectorAll('.chart').length===2)
         click('结构分析');verify(document.querySelectorAll('.struct').length===2)
-        click('保单台账');click('查看');verify(document.querySelector('dialog a').href.startsWith('https://workbuddy.cn/space/d/fixture_') && !document.querySelector('dialog a').hasAttribute('download') && document.querySelector('dialog a').textContent==='查看 / 下载电子保单（PDF）' && document.querySelector('dialog a').target==='_blank');click('关闭')
+        click('保单清单');click('查看');verify(document.querySelector('dialog a').href.startsWith('https://workbuddy.cn/space/d/fixture_') && !document.querySelector('dialog a').hasAttribute('download') && document.querySelector('dialog a').textContent==='查看 / 下载电子保单（PDF）' && document.querySelector('dialog a').target==='_blank');click('关闭')
         window.dispatchEvent(new Event('beforeprint'));verify(document.getElementById('print').textContent.includes('CNY 6,700.00'))
     """)
     invalid=[row("goodx"),row("x1",缴费期满日期=""),row("x2",来源="手工录入"),row("x3",文件标识="javascript:bad"),row("x4",金额数值=""),row("x5",主险类型='<img src=x onerror=alert(1)>')]

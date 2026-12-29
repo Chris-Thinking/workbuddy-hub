@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="workbuddy-app-version" content="2026-12-29.7">
+<meta name="workbuddy-app-version" content="2026-12-29.8">
 <title>家庭保单管理工作台 · 演示</title>
 <style>
 
@@ -237,7 +237,7 @@ summary{cursor:pointer;color:var(--leaf);font-weight:600}
 <div id="app" aria-live="polite">正在读取保单清单…</div>
 </main>
 <section id="print"></section>
-<script type="application/json" id="mock-contract">{"version":"2026-12-29.7","schema":"policy-display/v4","fields":["记录 ID","保单号","保险公司","产品名称","主险类型","投保人","主险被保人","家庭称呼","生效日期","保障期间原文","保障截止日期","缴费方式","缴费频率","首次缴费日期","缴费期间原文","缴费期满日期","合同每期总保费","币种","金额名称","金额数值","保障摘要","文件标识","原件名称","页码或位置","来源","备注"],"views":["保单台账","缴费计划","结构分析","保单重要日期"],"source":"WorkBuddy CSV","mode":"read-only"}</script>
+<script type="application/json" id="mock-contract">{"version":"2026-12-29.8","schema":"policy-display/v4","fields":["记录 ID","保单号","保险公司","产品名称","主险类型","投保人","主险被保人","家庭称呼","生效日期","保障期间原文","保障截止日期","缴费方式","缴费频率","首次缴费日期","缴费期间原文","缴费期满日期","合同每期总保费","币种","金额名称","金额数值","保障摘要","文件标识","原件名称","页码或位置","来源","备注"],"views":["保单清单","缴费计划","结构分析","保单重要日期"],"source":"WorkBuddy CSV","mode":"read-only"}</script>
 <script type="application/json" id="demo-policy-pdf">"JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvU1RTb25nLUxpZ2h0IC9EZXNjZW5kYW50Rm9udHMgWyA8PAovQmFzZUZvbnQgL1NUU29uZy1MaWdodCAvQ0lEU3lzdGVtSW5mbyA8PAovT3JkZXJpbmcgKEdCMSkgL1JlZ2lzdHJ5IChBZG9iZSkgL1N1cHBsZW1lbnQgMAo+PiAvRFcgMTAwMCAvRm9udERlc2NyaXB0b3IgPDwKL0FzY2VudCA3NTIgL0NhcEhlaWdodCA3MzcgL0Rlc2NlbnQgLTI3MSAvRmxhZ3MgNiAvRm9udEJCb3ggWyAtMjUgLTI1NCAxMDAwIDg4MCBdIC9Gb250TmFtZSAvU1RTb25nU3RkLUxpZ2h0IAogIC9JdGFsaWNBbmdsZSAwIC9MZWFkaW5nIDE0OCAvTWF4V2lkdGggMTAwMCAvTWlzc2luZ1dpZHRoIDUwMCAvU3RlbUggOTEgL1N0ZW1WIDU4IAogIC9UeXBlIC9Gb250RGVzY3JpcHRvciAvWEhlaWdodCA1NTMKPj4gL1N1YnR5cGUgL0NJREZvbnRUeXBlMCAvVHlwZSAvRm9udCAKICAvVyBbIDEgWyAyMDcgMjcwIDM0MiA0NjcgNDYyIDc5NyA3MTAgMjM5IDM3NCBdIDEwIFsgMzc0IDQyMyA2MDUgMjM4IDM3NSAyMzggMzM0IDQ2MiBdIDE4IDI2IDQ2MiAyNyAyOCAyMzggCiAgMjkgMzEgNjA1IDMyIFsgMzQ0IDc0OCA2ODQgNTYwIDY5NSA3MzkgNTYzIDUxMSA3MjkgNzkzIAogIDMxOCAzMTIgNjY2IDUyNiA4OTYgNzU4IDc3MiA1NDQgNzcyIDYyOCAKICA0NjUgNjA3IDc1MyA3MTEgOTcyIDY0NyA2MjAgNjA3IDM3NCAzMzMgCiAgMzc0IDYwNiA1MDAgMjM5IDQxNyA1MDMgNDI3IDUyOSA0MTUgMjY0IAogIDQ0NCA1MTggMjQxIDIzMCA0OTUgMjI4IDc5MyA1MjcgNTI0IF0gODEgWyA1MjQgNTA0IDMzOCAzMzYgMjc3IDUxNyA0NTAgNjUyIDQ2NiA0NTIgCiAgNDA3IDM3MCAyNTggMzcwIDYwNSBdIF0KPj4gXSAvRW5jb2RpbmcgL1VuaUdCLVVDUzItSCAvTmFtZSAvRjIgL1N1YnR5cGUgL1R5cGUwIC9UeXBlIC9Gb250Cj4+CmVuZG9iago0IDAgb2JqCjw8Ci9Db250ZW50cyA4IDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1LjI3NTYgODQxLjg4OTggXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChcMzc2XDM3N1tcMjY2XlwyNTVPXDMzNVNVXVwzNDVPXFxTXDM2MCkgL0NyZWF0aW9uRGF0ZSAoRDoyMDI2MTIyMjExMTAzMyswOCcwMCcpIC9DcmVhdG9yIChcKHVuc3BlY2lmaWVkXCkpIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDI2MTIyMjExMTAzMyswOCcwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9TdWJqZWN0IChcKHVuc3BlY2lmaWVkXCkpIC9UaXRsZSAoXDM3NlwzNzd1NVtQT1wzMzVcMjI2aVNVXDM3N1wwMTBvXDAyNHk6aDdnLFwzNzdcMDExKSAvVHJhcHBlZCAvRmFsc2UKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0NvdW50IDEgL0tpZHMgWyA0IDAgUiBdIC9UeXBlIC9QYWdlcwo+PgplbmRvYmoKOCAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAxNjA5Cj4+CnN0cmVhbQpHYXUwRGhmJTctJjpYQFw2IXQ1cFJSWkUvcGQ8Mi4yZnBSKWVaTkVYK2MpM2ckKFBPQ1AmPUVuKz1QVU9JPFVvRDhQVVBjPTtXN3M6RkdacklDcVkpIz0/aUxJIV47ZWA2WXU9by4oKUMsLzRcXicucmM+YDRMRWhjTnBOdSU0I1VEVTJYLVxMOlshdVc9cm9EVkVsSiIrblw1KTJSVVxhXT86ZUckLE1ROHEkaWBnNjpqKS8vL3FdWGEiKTYvRUVYS1I2N01mYEkuPEVBNURmOlEsRlFzSjNBYGQ0VUc0Zm44Z0hrbUFkT1xLLiwkY2FVTURRT3MnMlkxWylETCQ2N1ZxWUU5L11aKEsqbEE5cWVaW19QQkcyVk0uQCwnTTwuVVBjQSU8ZCpYWDdwRVotTDY6bFNwJE1kTGhGTj0kLnAicV04NDw5WSpgSms5aGJLVzQwJkZTcUAqYysxUyJGQWM0MzE2U25KZW0nK1MlbCVwXWQsdENOMW07cjtRNikiPkMnKCppbShya0xZZGVjZ2IkTGFYLSolLFE2XmYxbmwqXUZbLHNfWm49WlUoWyprZFMsY0dEJWFGMi1kR2VnX1QsJFhfRlY7LzIuSTwmaVFcQlhBZDo2UWZJYVQ2cTFKTWYjNVEuJSdWXGRvcWByPTpUWzF1IjEqKWg7MjJXRkwrLz85SC41XGsmb0k2NjZMO1pOVj9NYENuWkcuIkYlUkxeYFNtJT9VWm8sVmg+Wz51JSgkMzxwcVpAXmtsakoxJHFUUzhdK04tXTZ1L0RXaGtgQT9iNGBrWFd0U1dtIU4zVCs+b2krX0krZChETDtkaGtNLlkhZmUoQC5FWy8vXFUiJ0dnNFVTWGtiWHQjTE5CQC9PQ0JML2M9bDRbKT4mMl8xUCQiIlFSN2ZbLUtRbEJacDlhNGFlQSg+Mys/R0hwMnUhTDBrK1c9RCU8VD8oUixkY3A6cTdjNFtiMGZRKlJGajdxLjRVal9kRTVERjFxZjA5dDJZXUZAUnI9dSojPjBnOlZQa1lcVUpwaCozVG1aTWNtJ2lBQUVSXGNQXDtSK1lyYT5PbURFLl8rVVhCXSVdRjFOWDxdOUBociM9SDJgIyVGRnJQSFElVyEkLDREZ3RUJlFvJSFWNW01OVEyQ1RraWhWO2wvJilyU18paGBSKnRrYFFvaFcrXzFaVDtiKTRNajk+Yj5HMid1OVlBVitRajZGM1o5VzdoMDpWYmswYmEicylrR2pXaVIiPFpaMUBLPDskRVBrPnREazhhXVMmM0kuNEtUMmwoaWwib1dXPEBATkhNLFNKXDpTSjw4ak9oSVlzWVlCKVlHTi1UMk83aFRyazNbcDFWPC5dZERkNFkmQyYpJ0M6Sz5vPEB1cDNEMiEoXmpdU0hLV3JdY0MqWEsiZGVnLj1ZMlY7aCFSJlFzR2RBWC9hXlllb0QtUiFWaCdkQ2gsOSYlM1BEKStZWHE7MztccFcmbElBSypsRWI3Ok5CTi84X0ZpJSckWjpLPmpMaCo+Zz0zUTB1RnEwclMlViMpYmJuXS5kYXQsTzsjRClBJycoXykyY3QjRCRSaEApa0k+Yl1nMkBgXi4yYTM+ay1wbE02aD88VTciTW06K2pvKlpeLSs8VWh0SDxubTM/bWRZOGJIX0loLilKJmsmWCs6Pl4zdSNjSUtpUXFcWFFvQjdxMEwwITZJQlo7aklpTkFZKTtjMF8zPiEyNk9BIk9XMiI3TSFDalI+Pms0cGxUTWBAcz8jZlkxSDBtYTI9dWciTj9ZRWFFST1CcCJgLFokQVgiO0NYS1tbbkQ0Z25XVWpRLixGPXFSKj5SNUpkRUk6SEJbNStlSXFXLHIqNzRYRUMkbyFkLUJdVGo0QzxVLzB1WUIuS2hLI18sRWw4TEknaD9ebC9ZIzVjaSdPKTk7SHVbdWJTZlY0LyNAbU4kM2VOQyFAPjJJIls0UCd0PzJqRidobVkxdFMkPT5QMHEuQDdnNC8zcjA+Wi9XRW5EVSNuUXNbRHBNWWosKGNMK2hMPXNGRk83blVUbUVqSlo5OzhJQ19xS3UvM1QvQjpMUUQzJjhZV2pBcUYvPk5qMyFvR28iVVVaUVtOJnFFaFhUK15KOWFlIilQaSlWI34+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgOQowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDEwMiAwMDAwMCBuIAowMDAwMDAwMjA5IDAwMDAwIG4gCjAwMDAwMDExNDIgMDAwMDAgbiAKMDAwMDAwMTM0NSAwMDAwMCBuIAowMDAwMDAxNDEzIDAwMDAwIG4gCjAwMDAwMDE3NTYgMDAwMDAgbiAKMDAwMDAwMTgxNSAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzw1YjBhYTAxYWVkOTc4MjBlOWRjMDFmMmMyYmMzN2Y3Nj48NWIwYWEwMWFlZDk3ODIwZTlkYzAxZjJjMmJjMzdmNzY+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDYgMCBSCi9Sb290IDUgMCBSCi9TaXplIDkKPj4Kc3RhcnR4cmVmCjM1MTUKJSVFT0YK"</script>
 <script type="application/json" id="seed">[
 {"记录 ID":"demo1","保单号":"HA20210308001","保险公司":"弘安人寿","产品名称":"弘安康盈终身重大疾病保险","主险类型":"重疾险","投保人":"林晓薇","主险被保人":"陈明远","家庭称呼":"本人","生效日期":"2021-12-27","保障期间原文":"终身","保障截止日期":"","缴费方式":"期交","缴费频率":"年缴","首次缴费日期":"2021-12-27","缴费期间原文":"5年","缴费期满日期":"2026-12-27","合同每期总保费":"8360","币种":"CNY","金额名称":"基本保险金额（万元）","金额数值":"50","保障摘要":"","文件标识":"","原件名称":"","页码或位置":"","来源":"示例","备注":""},
@@ -333,7 +333,7 @@ const TYPE_ORDER = ['重疾险','医疗险','寿险','意外险','年金险','�
 const TYPE_COLORS = {'重疾险':'#e4573d','医疗险':'#3b7dd8','寿险':'#6c5ce7','意外险':'#e8a33d','年金险':'#2f9e77','教育金':'#59b89a','两全险':'#8e6bd8','车险':'#7c6a58','财产险':'#4a90a4','其他':'#8d969f'}
 const MEMBER_COLORS = ['#2f6bd8','#e4573d','#2f9e77','#6c5ce7','#e8a33d','#4a90a4','#7c6a58']
 const FREQ_STEP = new Map([['年缴',12],['半年缴',6],['季缴',3],['月缴',1]])
-const TITLES = {ledger:'保单台账',plan:'缴费计划',structure:'结构分析',dates:'保单重要日期'}
+const TITLES = {ledger:'保单清单',plan:'缴费计划',structure:'结构分析',dates:'保单重要日期'}
 const SVG_NS = 'http://www.w3.org/2000/svg'
 function typeRank(t){ const i=TYPE_ORDER.indexOf(t); return i<0?TYPE_ORDER.length:i }
 function typeColor(t){ return TYPE_COLORS[t]||'#8d969f' }
@@ -498,7 +498,7 @@ function donutChart(items,total,cur){
     svg.append(svgNode('circle',{cx:'90',cy:'90',r:String(r),fill:'none','stroke-width':String(sw),'stroke-dasharray':len.toFixed(2)+' '+(c-len).toFixed(2),'stroke-dashoffset':(-offset).toFixed(2),transform:'rotate(-90 90 90)'},undefined,{stroke:d.color}))
     offset += len
   })
-  svg.append(svgNode('text',{x:'90',y:'84','text-anchor':'middle','font-size':'10.5'},'年缴合计 · '+cur,{fill:'var(--ink-3)'}))
+  svg.append(svgNode('text',{x:'90',y:'84','text-anchor':'middle','font-size':'10.5'},'每年保费合计 · '+cur,{fill:'var(--ink-3)'}))
   svg.append(svgNode('text',{x:'90',y:'108','text-anchor':'middle','font-size':'16','font-weight':'600'},moneyShort(total),{fill:'var(--ink)'}))
   return svg
 }
@@ -524,7 +524,7 @@ function planView(list){
       el('div','hint plan-note','自今天起至12个月后同日前（不含当天）；根据合同首期、频率、缴费期满日及保障截止日推算，不代表实际应付或已支付，以原件为准。'+(grand.size>1?' 多币种分别列示。':''))))
   const chartCard = el('div','card',
     el('div','chead',el('h2','','月度缴费分布'),el('span','hint','峰值月份提前备钱')),
-    ...Array.from(grand.keys(),cur=>el('div','chart',el('div','hint',cur),monthChart(buckets,cur))),...(grand.size?[]:[el('div','body hint','未来12个月无合同计划缴费')]))
+    ...Array.from(grand.keys(),cur=>el('div','chart',el('div','hint',cur),monthChart(buckets,cur))),...(grand.size?[]:[el('div','body hint','未来12个月暂无合同约定缴费')]))
   const memberLabels = [], typeLabels = []
   for (const p of list) {
     const ms = names(p); (ms.length?ms:['未填写']).forEach(m=>{ if(!memberLabels.includes(m)) memberLabels.push(m) })
@@ -550,7 +550,7 @@ function planView(list){
       el('tr','',el('td','','各险种合计'),...colTotals.map(map=>el('td','r num',map.size?fmtCurMap(map):'—')),
         el('td','r num',grandAnnual.size?fmtCurMap(grandAnnual):'—')))))
   const matrixCard = el('div','card',
-    el('div','chead',el('h2','','按被保人 × 险种的年度保费'),el('span','hint','仅统计合同约定缴费期内的期交保单；多人保费按被保人均分作展示，不代表实际负担')),
+    el('div','chead',el('h2','','按被保人 × 险种的年度保费'),el('span','hint','仅统计仍在合同缴费期内的分期缴费保单；多人合同按被保人平均分配，仅供参考')),
     matrix)
   return [el('div','plan-top',calCard,chartCard),matrixCard]
 }
@@ -577,15 +577,15 @@ function structureView(list){
       el('div','track',fillEl(x.color,(x.value/maxM*100).toFixed(1)+'%')))))
     cards.push(el('div','struct',
       el('div','card',
-        el('div','chead',el('h2','','保费按险种占比'),el('span','hint','年缴口径 · '+scopeText()+(currencies.length>1?' · '+cur:''))),
+        el('div','chead',el('h2','','保费按险种占比'),el('span','hint','按每年保费折算 · '+scopeText()+(currencies.length>1?' · '+cur:''))),
         el('div','donut',donutChart(byType,total,cur),legend)),
       el('div','card',
         el('div','chead',el('h2','','保费按成员分布'),el('span','hint','人均 '+cur+' '+money(Math.round(total/Math.max(1,byMember.length))))),
         bars)))
     cards.push(el('div','card',el('div','body readout',
       el('div','lead','结构速读'),
-      '年缴保费 '+cur+' '+money(total)+'，'+top.label+'占比最高（'+(top.value/total*100).toFixed(1)+'%，'+cur+' '+money(top.value)+'）。全险种分布：'+byType.map(x=>x.label+' '+(x.value/total*100).toFixed(1)+'%').join(' | ')+'。',
-      el('div','foot','提示：占比高不等于配置错，仅为合同保费分布，不代表保障是否充足。'+(ci===0&&data.single>0?' 另有趸交 '+data.single+' 张（一次性缴费），不计入年化。':'')))))
+      '每年保费 '+cur+' '+money(total)+'，'+top.label+'占比最高（'+(top.value/total*100).toFixed(1)+'%，'+cur+' '+money(top.value)+'）。全险种分布：'+byType.map(x=>x.label+' '+(x.value/total*100).toFixed(1)+'%').join(' | ')+'。',
+      el('div','foot','提示：占比高不等于配置错，仅为合同保费分布，不代表保障是否充足。'+(ci===0&&data.single>0?' 另有一次性缴费 '+data.single+' 张（一次性缴费），不计入每年保费预算。':'')))))
   })
   return cards.length?cards:[el('div','card',el('div','empty',el('b','','当前筛选下没有可统计的保费'),'换个成员或险种试试（当前：'+scopeText()+'）'))]
 }
@@ -657,7 +657,7 @@ function ledger(list){
         el('div','prod',el('div','p1',p.产品名称),el('div','p2',p.保险公司)),p.保单号,
         [p.金额名称,p.金额数值].filter(Boolean).join(' '),
         el('div','',[p.缴费方式==='趸交'?'趸交':p.缴费频率,p.币种,p.合同每期总保费].filter(Boolean).join(' '),el('div','hint',p.缴费期间原文)),
-        el('div','',inPayWindow(p,day)?info.currency+' '+money(info.fee*info.perYear):'—',el('div','hint',next?next.date:'未来12个月无计划')),
+        el('div','',inPayWindow(p,day)?info.currency+' '+money(info.fee*info.perYear):'—',el('div','hint',next?next.date:'未来12个月无计划缴费')),
         el('div','',p.生效日期,el('br',''),p.保障截止日期||p.保障期间原文),
         el('span','badge '+(coverage==='future'?'warn':coverage==='expired'?'dead':'ok'),status)]}
     }))
@@ -671,7 +671,7 @@ function dates(list){
         events.push({policy:p,values:[p[field],label,p.主险被保人,p.产品名称,p.保单号]})
     }
     for(const x of paymentDates(p,start,limit))
-      events.push({policy:p,values:[x.date,'合同计划缴费 '+x.currency+' '+money(x.amount),p.主险被保人,p.产品名称,p.保单号]})
+      events.push({policy:p,values:[x.date,'预计缴费 '+x.currency+' '+money(x.amount),p.主险被保人,p.产品名称,p.保单号]})
   }
   events.sort((a,b)=>a.values[0].localeCompare(b.values[0]))
   const history=[]
@@ -740,7 +740,7 @@ function renderPrint() {
   }
   printArea.replaceChildren(el('h2','',demo?'家庭保单清单 · 演示样本':'家庭保单整理报告'),
     el('p','',today()+' · '+scope+' · '+list.length+' 条'),
-    el('p','','合同缴费期内年化：'+totals(s.annual)+'；未来12个月预计缴费：'+totals(s.next12)+'；趸交合同金额：'+totals(s.single)),
+    el('p','','当前每年保费预算（按合同折算）：'+totals(s.annual)+'；未来12个月预计缴费：'+totals(s.next12)+'；一次性缴费合同金额：'+totals(s.single)),
     ...blocks,el('h3','','保单明细'),ledger(list),el('p','hint','按合同约定预计，不代表实缴、合同实际效力或理赔结果；原件为准。'))
 }
 function printLedger() {
@@ -786,15 +786,17 @@ function render() {
     return el('div','frow',el('span','flabel',label),el('div','chips',...['',...new Set(items.filter(Boolean))].map(item=>
       button((item||'全部')+' · '+rows.filter(p=>!item||(field==='member'?names(p).includes(item):p.主险类型===item)).length,()=>{state[field]=item;state.page=1;render()},'chip'+(state[field]===item?' on':'')))))
   }
-  const tabs = [['ledger','保单台账'],['plan','缴费计划'],['structure','结构分析'],['dates','保单重要日期']].map(([tab,label])=>button(label,()=>{
+  const tabs = [['ledger','保单清单'],['plan','缴费计划'],['structure','结构分析'],['dates','保单重要日期']].map(([tab,label])=>button(label,()=>{
     state.tab=tab; state.page=1;render()
   },'tab'+(state.tab===tab?' on':'')))
   const content=el('section','card')
   content.id='list'
-  const note = '合同约定缴费期内 · 已到缴费期满 '+summary.payEnded+' 条 · 非实缴'
+  const note = '按合同约定折算为每年'+(summary.payEnded?' · '+summary.payEnded+' 份缴费期已满':'')+' · 非实际缴费'
+  const monthNote = '将每年保费平均到12个月'+(summary.single.size?' · 一次性缴费另计 '+totals(summary.single):' · 不含一次性缴费')
+  const nextNote = '预计 '+summary.count12+' 笔'+(summary.due30?' · 未来30天 '+summary.due30+' 份保单预计缴费':' · 未来30天无计划缴费')
   const parts = [el('header','top',el('div','brand',el('div','logo','保'),el('div','brand-copy',
     el('div','brand-name','安妈的小记录 · 家庭保险大管家'),el('h1','','家庭保单管理工作台'),el('div','sub',demo?'虚构示例 · 合同数据一目了然':'由家庭保险大管家从保单 PDF 整理 · 只读展示'))),el('div','follow','视频号 · 安妈的小记录 · 微信搜索关注')),
-    el('div','kpis',card('已登记记录',rows.length+' 条','合同日期范围内 '+summary.inCoverage+' 条'),card('合同缴费期内年化',totals(summary.annual),note),card('月均预算',totals(new Map([...summary.annual].map(([cur,v])=>[cur,Math.round(v/12)]))),'年化 ÷ 12 · 趸交另列 '+totals(summary.single)),card('未来12个月预计缴费',totals(summary.next12),summary.count12+' 笔 · 30天内 '+summary.due30+' 份合同')),
+    el('div','kpis',card('已收录保单',rows.length+' 份','其中 '+summary.inCoverage+' 份在合同约定保障期内'),card('当前每年保费预算',totals(summary.annual),note),card('月均保费预算',totals(new Map([...summary.annual].map(([cur,v])=>[cur,Math.round(v/12)]))),monthNote),card('未来12个月预计缴费',totals(summary.next12),nextNote)),
     el('div','filters',chips('member','被保人',rows.flatMap(names)),chips('type','主险',rows.map(p=>p.主险类型)),
       el('div','frow',button('清空筛选',()=>{Object.assign(state,{member:'',type:'',search:'',page:1});render()},'chip'),el('div','search',search)))]
   if(excluded||duplicates.length)parts.push(el('div','banner warn','清单存在不合规或重复记录，已从展示和统计排除。请向家庭保险大管家说「修复工作台」。'))

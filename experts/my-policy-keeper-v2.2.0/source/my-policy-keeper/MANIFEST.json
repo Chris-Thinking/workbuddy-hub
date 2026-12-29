@@ -4,18 +4,18 @@
   "schema": "policy-display/v4",
   "template": {
     "path": "skills/policy-keeper/assets/demo-index.html",
-    "version": "2026-12-29.7",
-    "sha256": "1c01cc4f129cccfeaaa60f65ed3dd235489350f312493d5949652d6a1792eeb1"
+    "version": "2026-12-29.8",
+    "sha256": "620dfda66d74e87f7b4d24d777510cdc0d2d6c0a4afd194e424153185149b2b4"
   },
   "files": {
     ".codebuddy-plugin/plugin.json": "d23dad69e2fdb73a0a8e0df5a247fbb01da739a85ac2e21e53b25ef608e6380d",
-    "README.md": "4d6a0c56e2f8b915a97864cb36efb891f15f4e8e3cdb5fdc4cdcfaa805e8b72a",
+    "README.md": "6d74da99b78590c849722386e90f4491e5aa1004199c1ccecac52f6def07ebff",
     "agents/my-policy-keeper.md": "c3b6e9d69793b46565488d3540b699386933e0b32764e29209e2af32134987d5",
     "avatars/expert.png": "d99cfd1e748835589a43fe39fd5bbefe0385fe3d47d2064f1f8fe596c050ae7a",
     "skills/policy-keeper/SKILL.md": "1f12ce40eec2f027663017975d0132e44043ac9b24d89e9485b3c25e9ccf50fc",
-    "skills/policy-keeper/assets/demo-index.html": "1c01cc4f129cccfeaaa60f65ed3dd235489350f312493d5949652d6a1792eeb1",
-    "skills/policy-keeper/references/app-build.md": "dba64d6773a2d9863d6c93ca144b8cfcb5ab9ecc23d05b0a5963ebfd54a92d8f",
-    "skills/policy-keeper/references/app-source.md": "78cf6be18ce31dc2d42f27f36647c55910e00437832dee4dcf0d857d6e3d33fc",
+    "skills/policy-keeper/assets/demo-index.html": "620dfda66d74e87f7b4d24d777510cdc0d2d6c0a4afd194e424153185149b2b4",
+    "skills/policy-keeper/references/app-build.md": "5d4d877f59627a2c16208a70812a28152726ca093250cb0ec159b7bec1dd02cb",
+    "skills/policy-keeper/references/app-source.md": "fae45d6b7f3a97e637cc97153f6835b7abd5db7ab85ad3a73fcb81fdead04844",
     "skills/policy-keeper/references/app-update.md": "2b8bbca31d8eb9e2abd2c12b2a489ab09e6f41cc9de0c90a03f7d3a32cab1f99",
     "skills/policy-keeper/references/calculation-rules.md": "daa795ddcfe99db3fce6e77a6ffe71651c59ec0379b84e40f5a084a32a35daa4",
     "skills/policy-keeper/references/ledger-schema.md": "f496042e97ce40a4cf6d7b066af51692d950c02c592e6ce1583600fe0d8b4d5b",
