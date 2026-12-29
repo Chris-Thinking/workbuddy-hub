@@ -1,0 +1,63 @@
+{
+  "name": "my-policy-keeper",
+  "version": "1.1.0",
+  "description": "Builds a private read-only policy display in WorkBuddy, organizes verified facts in one CSV, and helps users find original files. Removes display rows only after confirmation.",
+  "author": {
+    "name": "安妈的小记录"
+  },
+  "agents": [
+    "./agents/my-policy-keeper.md"
+  ],
+  "skills": [
+    "./skills/policy-keeper"
+  ],
+  "expertType": "agent",
+  "agentName": "my-policy-keeper",
+  "displayName": {
+    "en": "Family Insurance Steward",
+    "zh": "家庭保险大管家"
+  },
+  "profession": {
+    "en": "Family Policy Ledger Keeper",
+    "zh": "家庭保单台账管理师"
+  },
+  "displayDescription": {
+    "en": "Set up a private policy viewer, add confirmed records, find original files, and remove display rows with confirmation.",
+    "zh": "带你搭建家庭保单工作台，核对录入保单信息，按家人和险种查找原件，按需打印或移除展示记录。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "08-FinanceInvestment",
+  "defaultInitPrompt": {
+    "zh": "帮我初始化家庭保单管理工作台",
+    "en": "Help me set up the family policy workbench"
+  },
+  "plugin": "my-policy-keeper",
+  "tags": [
+    {
+      "en": "Policy List",
+      "zh": "保单清单"
+    },
+    {
+      "en": "File Lookup",
+      "zh": "原件查找"
+    },
+    {
+      "en": "Family Policies",
+      "zh": "家庭保单"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "帮我初始化家庭保单管理工作台",
+      "en": "Help me set up the family policy workbench"
+    },
+    {
+      "en": "Review new policies in my Family Policies folder.",
+      "zh": "帮我整理家庭保单文件夹里的新保单"
+    },
+    {
+      "en": "Show my child's policies and their original files.",
+      "zh": "帮我查一下孩子的保单和对应原件"
+    }
+  ]
+}
