@@ -4,18 +4,18 @@
   "schema": "policy-display/v4",
   "template": {
     "path": "skills/policy-keeper/assets/demo-index.html",
-    "version": "2026-12-29.8",
-    "sha256": "620dfda66d74e87f7b4d24d777510cdc0d2d6c0a4afd194e424153185149b2b4"
+    "version": "2026-12-29.9",
+    "sha256": "aac98287108f24651b5ffb5a8b7cde478a1be8db1e3c1116c09fdd9d378378d7"
   },
   "files": {
     ".codebuddy-plugin/plugin.json": "d23dad69e2fdb73a0a8e0df5a247fbb01da739a85ac2e21e53b25ef608e6380d",
-    "README.md": "6d74da99b78590c849722386e90f4491e5aa1004199c1ccecac52f6def07ebff",
+    "README.md": "5ab94dd8a9b78dd5af5df90628786fe39fe36630ccce750fd49cbc7186fdeeb5",
     "agents/my-policy-keeper.md": "c3b6e9d69793b46565488d3540b699386933e0b32764e29209e2af32134987d5",
     "avatars/expert.png": "d99cfd1e748835589a43fe39fd5bbefe0385fe3d47d2064f1f8fe596c050ae7a",
     "skills/policy-keeper/SKILL.md": "1f12ce40eec2f027663017975d0132e44043ac9b24d89e9485b3c25e9ccf50fc",
-    "skills/policy-keeper/assets/demo-index.html": "620dfda66d74e87f7b4d24d777510cdc0d2d6c0a4afd194e424153185149b2b4",
+    "skills/policy-keeper/assets/demo-index.html": "aac98287108f24651b5ffb5a8b7cde478a1be8db1e3c1116c09fdd9d378378d7",
     "skills/policy-keeper/references/app-build.md": "5d4d877f59627a2c16208a70812a28152726ca093250cb0ec159b7bec1dd02cb",
-    "skills/policy-keeper/references/app-source.md": "fae45d6b7f3a97e637cc97153f6835b7abd5db7ab85ad3a73fcb81fdead04844",
+    "skills/policy-keeper/references/app-source.md": "2bfb6a5c5bf6ee6269a3105b05bbf148afdb445328b8ffab735ec4422244ffcf",
     "skills/policy-keeper/references/app-update.md": "2b8bbca31d8eb9e2abd2c12b2a489ab09e6f41cc9de0c90a03f7d3a32cab1f99",
     "skills/policy-keeper/references/calculation-rules.md": "daa795ddcfe99db3fce6e77a6ffe71651c59ec0379b84e40f5a084a32a35daa4",
     "skills/policy-keeper/references/ledger-schema.md": "f496042e97ce40a4cf6d7b066af51692d950c02c592e6ce1583600fe0d8b4d5b",

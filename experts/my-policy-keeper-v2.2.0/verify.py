@@ -241,7 +241,11 @@ with tempfile.TemporaryDirectory() as d:
     check("CLI混合批次只返回合格记录及拒绝原因",r.returncode==3 and json.loads(r.stdout)["acceptedCount"]==1 and json.loads(r.stdout)["rejectedCount"]==1)
     browser("演示：四个视图、分页、品牌、成员筛选、打印摘要",demo,[],"""
         verify(rows.length===16 && document.querySelectorAll('.kpi').length===4 && body().includes('安妈的小记录'));verify(body().includes('已收录保单')&&body().includes('当前每年保费预算')&&body().includes('月均保费预算')&&body().includes('未来12个月预计缴费')&&body().includes('保单清单')&&!body().includes('合同缴费期内年化'))
-        verify(document.querySelectorAll('#list tbody tr').length===10);click('下一页');verify(document.querySelectorAll('#list tbody tr').length===6)
+        verify(document.querySelectorAll('#list tbody tr').length===10);
+        const row=document.querySelector('.ledger-table tbody tr'),expand=row.querySelector('.mobile-expand');verify(expand&&expand.getAttribute('aria-expanded')==='false');
+        expand.click();verify(row.classList.contains('is-expanded')&&expand.getAttribute('aria-expanded')==='true'&&expand.textContent==='收起信息');
+        expand.click();verify(!row.classList.contains('is-expanded')&&expand.getAttribute('aria-expanded')==='false');
+        click('下一页');verify(document.querySelectorAll('#list tbody tr').length===6)
         click('林晓薇');verify(filterRows().some(p=>p.主险被保人.includes('、')))
         click('清空筛选');click('缴费计划');verify(body().includes('未来 12 个月缴费日历')&&document.querySelector('.month.has'))
         click('结构分析');verify(document.querySelector('.donut svg')&&body().includes('结构速读'))

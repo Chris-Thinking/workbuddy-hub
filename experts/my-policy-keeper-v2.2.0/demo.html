@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="workbuddy-app-version" content="2026-12-29.8">
+<meta name="workbuddy-app-version" content="2026-12-29.9">
 <title>家庭保单管理工作台 · 演示</title>
 <style>
 
@@ -120,6 +120,11 @@ table.t th.r,table.t td.r{text-align:right}
 .badge.warn{background:var(--warn-bg);color:var(--warn)}
 .badge.dead{background:var(--hover);color:var(--ink-3)}
 .rowclick{cursor:pointer}
+.mobile-expand,.mobile-next-label{display:none}
+.card-actions{display:block}
+.member-main .family-role{display:block}
+.amount-label{display:inline}
+.amount-value{display:inline}
 .rowclick .btn{font-size:12px;min-height:32px;padding:4px 10px;color:var(--leaf)}
 .rowclick .btn:hover{border-color:var(--leaf)}
 .pager{justify-content:center}
@@ -216,6 +221,44 @@ summary{cursor:pointer;color:var(--leaf);font-weight:600}
   .modal{width:calc(100% - 20px);max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);border-radius:14px}
   .mhead,.mbody,.mfoot{padding:12px}.mhead h3{font-size:15px}.grid{grid-template-columns:1fr;gap:9px}.mfoot .btn{width:100%}.mfoot .hint{flex:1 1 100%}
 }
+
+@media screen and (max-width:760px){
+  /* Compact default summary, with the same underlying policy data and detail dialog. */
+  .ledger-table .t tr{gap:8px 12px;padding:12px}
+  .ledger-table .t td:nth-child(3){padding-bottom:7px}
+  .ledger-table .t .prod .p1{line-height:1.38}
+  .ledger-table .t td:nth-child(10){padding-top:4px}
+  .ledger-table .card-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .ledger-table .card-actions .btn{padding:5px 7px;line-height:1.3;min-height:44px}
+  .ledger-table .card-actions .mobile-expand{display:inline-flex;background:var(--paper);color:var(--leaf);font-weight:600}
+  .ledger-table .card-actions .mobile-expand:hover{background:var(--leaf-soft)}
+  .ledger-table .card-actions .mobile-expand::after{content:"";display:inline-block;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;width:7px;height:7px;transform:rotate(45deg);margin:-3px 2px 0}
+  .ledger-table .card-actions .mobile-expand[aria-expanded="true"]::after{transform:rotate(225deg);margin:3px 2px 0}
+  .ledger-table .mobile-next-label{display:inline}
+  .ledger-table table.t tr:not(.is-expanded) td:nth-child(1){grid-column:auto}
+  .ledger-table table.t tr:not(.is-expanded) td:nth-child(1)::before,
+  .ledger-table table.t tr:not(.is-expanded) td:nth-child(2)::before,
+  .ledger-table table.t tr:not(.is-expanded) td:nth-child(5)::before,
+  .ledger-table table.t tr:not(.is-expanded) td:nth-child(7)::before,
+  .ledger-table table.t tr:not(.is-expanded) td:nth-child(9)::before{display:none}
+  .ledger-table table.t tr:not(.is-expanded) td:nth-child(4),
+  .ledger-table table.t tr:not(.is-expanded) td:nth-child(8),
+  .ledger-table table.t tr:not(.is-expanded) .policy-holder,
+  .ledger-table table.t tr:not(.is-expanded) .pay-term,
+  .ledger-table table.t tr:not(.is-expanded) .annual-amount{display:none}
+  .ledger-table table.t tr:not(.is-expanded) .member-main{display:flex;gap:4px 6px;align-items:baseline;flex-wrap:wrap;min-width:0}
+  .ledger-table table.t tr:not(.is-expanded) .member-main .family-role{display:inline;font-size:11.5px}
+  .ledger-table table.t tr:not(.is-expanded) .insured-name{font-weight:650}
+  .ledger-table table.t tr:not(.is-expanded) td:nth-child(2),
+  .ledger-table table.t tr:not(.is-expanded) td:nth-child(9){text-align:right}
+  .ledger-table table.t tr:not(.is-expanded) td:nth-child(6)::before{content:"合同保费"}
+  .ledger-table table.t tr:not(.is-expanded) .amount-label{display:block;color:var(--ink-3);font-size:11px;font-weight:600;margin-bottom:3px;line-height:1.45}
+  .ledger-table table.t tr:not(.is-expanded) .amount-value,
+  .ledger-table table.t tr:not(.is-expanded) .premium-main{font-size:15px;font-weight:650;font-variant-numeric:tabular-nums}
+  .ledger-table table.t tr:not(.is-expanded) .next-payment{font-size:11.5px;line-height:1.4}
+  .ledger-table .t tr.is-expanded td:nth-child(4){grid-column:1/-1}
+}
+
 @media screen and (max-width:370px){.wrap{padding-right:9px;padding-left:9px}.brand h1{font-size:21px}.kpi{padding:10px}.kpi .k-val{font-size:17px}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.stacktable table.t tr{gap:9px;padding:11px 10px}.lgrow{grid-template-columns:8px minmax(0,1fr) minmax(0,auto) auto;font-size:11px}}
 @media screen{#print{display:none}}
 @media print{
@@ -237,7 +280,7 @@ summary{cursor:pointer;color:var(--leaf);font-weight:600}
 <div id="app" aria-live="polite">正在读取保单清单…</div>
 </main>
 <section id="print"></section>
-<script type="application/json" id="mock-contract">{"version":"2026-12-29.8","schema":"policy-display/v4","fields":["记录 ID","保单号","保险公司","产品名称","主险类型","投保人","主险被保人","家庭称呼","生效日期","保障期间原文","保障截止日期","缴费方式","缴费频率","首次缴费日期","缴费期间原文","缴费期满日期","合同每期总保费","币种","金额名称","金额数值","保障摘要","文件标识","原件名称","页码或位置","来源","备注"],"views":["保单清单","缴费计划","结构分析","保单重要日期"],"source":"WorkBuddy CSV","mode":"read-only"}</script>
+<script type="application/json" id="mock-contract">{"version":"2026-12-29.9","schema":"policy-display/v4","fields":["记录 ID","保单号","保险公司","产品名称","主险类型","投保人","主险被保人","家庭称呼","生效日期","保障期间原文","保障截止日期","缴费方式","缴费频率","首次缴费日期","缴费期间原文","缴费期满日期","合同每期总保费","币种","金额名称","金额数值","保障摘要","文件标识","原件名称","页码或位置","来源","备注"],"views":["保单清单","缴费计划","结构分析","保单重要日期"],"source":"WorkBuddy CSV","mode":"read-only"}</script>
 <script type="application/json" id="demo-policy-pdf">"JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvU1RTb25nLUxpZ2h0IC9EZXNjZW5kYW50Rm9udHMgWyA8PAovQmFzZUZvbnQgL1NUU29uZy1MaWdodCAvQ0lEU3lzdGVtSW5mbyA8PAovT3JkZXJpbmcgKEdCMSkgL1JlZ2lzdHJ5IChBZG9iZSkgL1N1cHBsZW1lbnQgMAo+PiAvRFcgMTAwMCAvRm9udERlc2NyaXB0b3IgPDwKL0FzY2VudCA3NTIgL0NhcEhlaWdodCA3MzcgL0Rlc2NlbnQgLTI3MSAvRmxhZ3MgNiAvRm9udEJCb3ggWyAtMjUgLTI1NCAxMDAwIDg4MCBdIC9Gb250TmFtZSAvU1RTb25nU3RkLUxpZ2h0IAogIC9JdGFsaWNBbmdsZSAwIC9MZWFkaW5nIDE0OCAvTWF4V2lkdGggMTAwMCAvTWlzc2luZ1dpZHRoIDUwMCAvU3RlbUggOTEgL1N0ZW1WIDU4IAogIC9UeXBlIC9Gb250RGVzY3JpcHRvciAvWEhlaWdodCA1NTMKPj4gL1N1YnR5cGUgL0NJREZvbnRUeXBlMCAvVHlwZSAvRm9udCAKICAvVyBbIDEgWyAyMDcgMjcwIDM0MiA0NjcgNDYyIDc5NyA3MTAgMjM5IDM3NCBdIDEwIFsgMzc0IDQyMyA2MDUgMjM4IDM3NSAyMzggMzM0IDQ2MiBdIDE4IDI2IDQ2MiAyNyAyOCAyMzggCiAgMjkgMzEgNjA1IDMyIFsgMzQ0IDc0OCA2ODQgNTYwIDY5NSA3MzkgNTYzIDUxMSA3MjkgNzkzIAogIDMxOCAzMTIgNjY2IDUyNiA4OTYgNzU4IDc3MiA1NDQgNzcyIDYyOCAKICA0NjUgNjA3IDc1MyA3MTEgOTcyIDY0NyA2MjAgNjA3IDM3NCAzMzMgCiAgMzc0IDYwNiA1MDAgMjM5IDQxNyA1MDMgNDI3IDUyOSA0MTUgMjY0IAogIDQ0NCA1MTggMjQxIDIzMCA0OTUgMjI4IDc5MyA1MjcgNTI0IF0gODEgWyA1MjQgNTA0IDMzOCAzMzYgMjc3IDUxNyA0NTAgNjUyIDQ2NiA0NTIgCiAgNDA3IDM3MCAyNTggMzcwIDYwNSBdIF0KPj4gXSAvRW5jb2RpbmcgL1VuaUdCLVVDUzItSCAvTmFtZSAvRjIgL1N1YnR5cGUgL1R5cGUwIC9UeXBlIC9Gb250Cj4+CmVuZG9iago0IDAgb2JqCjw8Ci9Db250ZW50cyA4IDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1LjI3NTYgODQxLjg4OTggXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChcMzc2XDM3N1tcMjY2XlwyNTVPXDMzNVNVXVwzNDVPXFxTXDM2MCkgL0NyZWF0aW9uRGF0ZSAoRDoyMDI2MTIyMjExMTAzMyswOCcwMCcpIC9DcmVhdG9yIChcKHVuc3BlY2lmaWVkXCkpIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDI2MTIyMjExMTAzMyswOCcwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9TdWJqZWN0IChcKHVuc3BlY2lmaWVkXCkpIC9UaXRsZSAoXDM3NlwzNzd1NVtQT1wzMzVcMjI2aVNVXDM3N1wwMTBvXDAyNHk6aDdnLFwzNzdcMDExKSAvVHJhcHBlZCAvRmFsc2UKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0NvdW50IDEgL0tpZHMgWyA0IDAgUiBdIC9UeXBlIC9QYWdlcwo+PgplbmRvYmoKOCAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAxNjA5Cj4+CnN0cmVhbQpHYXUwRGhmJTctJjpYQFw2IXQ1cFJSWkUvcGQ8Mi4yZnBSKWVaTkVYK2MpM2ckKFBPQ1AmPUVuKz1QVU9JPFVvRDhQVVBjPTtXN3M6RkdacklDcVkpIz0/aUxJIV47ZWA2WXU9by4oKUMsLzRcXicucmM+YDRMRWhjTnBOdSU0I1VEVTJYLVxMOlshdVc9cm9EVkVsSiIrblw1KTJSVVxhXT86ZUckLE1ROHEkaWBnNjpqKS8vL3FdWGEiKTYvRUVYS1I2N01mYEkuPEVBNURmOlEsRlFzSjNBYGQ0VUc0Zm44Z0hrbUFkT1xLLiwkY2FVTURRT3MnMlkxWylETCQ2N1ZxWUU5L11aKEsqbEE5cWVaW19QQkcyVk0uQCwnTTwuVVBjQSU8ZCpYWDdwRVotTDY6bFNwJE1kTGhGTj0kLnAicV04NDw5WSpgSms5aGJLVzQwJkZTcUAqYysxUyJGQWM0MzE2U25KZW0nK1MlbCVwXWQsdENOMW07cjtRNikiPkMnKCppbShya0xZZGVjZ2IkTGFYLSolLFE2XmYxbmwqXUZbLHNfWm49WlUoWyprZFMsY0dEJWFGMi1kR2VnX1QsJFhfRlY7LzIuSTwmaVFcQlhBZDo2UWZJYVQ2cTFKTWYjNVEuJSdWXGRvcWByPTpUWzF1IjEqKWg7MjJXRkwrLz85SC41XGsmb0k2NjZMO1pOVj9NYENuWkcuIkYlUkxeYFNtJT9VWm8sVmg+Wz51JSgkMzxwcVpAXmtsakoxJHFUUzhdK04tXTZ1L0RXaGtgQT9iNGBrWFd0U1dtIU4zVCs+b2krX0krZChETDtkaGtNLlkhZmUoQC5FWy8vXFUiJ0dnNFVTWGtiWHQjTE5CQC9PQ0JML2M9bDRbKT4mMl8xUCQiIlFSN2ZbLUtRbEJacDlhNGFlQSg+Mys/R0hwMnUhTDBrK1c9RCU8VD8oUixkY3A6cTdjNFtiMGZRKlJGajdxLjRVal9kRTVERjFxZjA5dDJZXUZAUnI9dSojPjBnOlZQa1lcVUpwaCozVG1aTWNtJ2lBQUVSXGNQXDtSK1lyYT5PbURFLl8rVVhCXSVdRjFOWDxdOUBociM9SDJgIyVGRnJQSFElVyEkLDREZ3RUJlFvJSFWNW01OVEyQ1RraWhWO2wvJilyU18paGBSKnRrYFFvaFcrXzFaVDtiKTRNajk+Yj5HMid1OVlBVitRajZGM1o5VzdoMDpWYmswYmEicylrR2pXaVIiPFpaMUBLPDskRVBrPnREazhhXVMmM0kuNEtUMmwoaWwib1dXPEBATkhNLFNKXDpTSjw4ak9oSVlzWVlCKVlHTi1UMk83aFRyazNbcDFWPC5dZERkNFkmQyYpJ0M6Sz5vPEB1cDNEMiEoXmpdU0hLV3JdY0MqWEsiZGVnLj1ZMlY7aCFSJlFzR2RBWC9hXlllb0QtUiFWaCdkQ2gsOSYlM1BEKStZWHE7MztccFcmbElBSypsRWI3Ok5CTi84X0ZpJSckWjpLPmpMaCo+Zz0zUTB1RnEwclMlViMpYmJuXS5kYXQsTzsjRClBJycoXykyY3QjRCRSaEApa0k+Yl1nMkBgXi4yYTM+ay1wbE02aD88VTciTW06K2pvKlpeLSs8VWh0SDxubTM/bWRZOGJIX0loLilKJmsmWCs6Pl4zdSNjSUtpUXFcWFFvQjdxMEwwITZJQlo7aklpTkFZKTtjMF8zPiEyNk9BIk9XMiI3TSFDalI+Pms0cGxUTWBAcz8jZlkxSDBtYTI9dWciTj9ZRWFFST1CcCJgLFokQVgiO0NYS1tbbkQ0Z25XVWpRLixGPXFSKj5SNUpkRUk6SEJbNStlSXFXLHIqNzRYRUMkbyFkLUJdVGo0QzxVLzB1WUIuS2hLI18sRWw4TEknaD9ebC9ZIzVjaSdPKTk7SHVbdWJTZlY0LyNAbU4kM2VOQyFAPjJJIls0UCd0PzJqRidobVkxdFMkPT5QMHEuQDdnNC8zcjA+Wi9XRW5EVSNuUXNbRHBNWWosKGNMK2hMPXNGRk83blVUbUVqSlo5OzhJQ19xS3UvM1QvQjpMUUQzJjhZV2pBcUYvPk5qMyFvR28iVVVaUVtOJnFFaFhUK15KOWFlIilQaSlWI34+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgOQowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDEwMiAwMDAwMCBuIAowMDAwMDAwMjA5IDAwMDAwIG4gCjAwMDAwMDExNDIgMDAwMDAgbiAKMDAwMDAwMTM0NSAwMDAwMCBuIAowMDAwMDAxNDEzIDAwMDAwIG4gCjAwMDAwMDE3NTYgMDAwMDAgbiAKMDAwMDAwMTgxNSAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzw1YjBhYTAxYWVkOTc4MjBlOWRjMDFmMmMyYmMzN2Y3Nj48NWIwYWEwMWFlZDk3ODIwZTlkYzAxZjJjMmJjMzdmNzY+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDYgMCBSCi9Sb290IDUgMCBSCi9TaXplIDkKPj4Kc3RhcnR4cmVmCjM1MTUKJSVFT0YK"</script>
 <script type="application/json" id="seed">[
 {"记录 ID":"demo1","保单号":"HA20210308001","保险公司":"弘安人寿","产品名称":"弘安康盈终身重大疾病保险","主险类型":"重疾险","投保人":"林晓薇","主险被保人":"陈明远","家庭称呼":"本人","生效日期":"2021-12-27","保障期间原文":"终身","保障截止日期":"","缴费方式":"期交","缴费频率":"年缴","首次缴费日期":"2021-12-27","缴费期间原文":"5年","缴费期满日期":"2026-12-27","合同每期总保费":"8360","币种":"CNY","金额名称":"基本保险金额（万元）","金额数值":"50","保障摘要":"","文件标识":"","原件名称":"","页码或位置":"","来源":"示例","备注":""},
@@ -633,10 +676,30 @@ function showDetail(p) {
 function table(headers, data) {
   const head = el('thead','',el('tr','',...headers.map(label=>{const th=el('th','',label);th.scope='col';return th})))
   const body = el('tbody','')
+  const isLedger=headers.length===10
   for(const {policy,values} of data) {
-    const tr = el('tr','rowclick',...values.map((v,i)=>{const td=el('td','',v||'—');td.setAttribute('data-label',headers[i]);return td}),
-      el('td','',button('查看',()=>showDetail(policy))))
-    tr.onclick = event=>{if (!event.target.closest('button')) showDetail(policy)}
+    const cells=values.map((v,i)=>{const td=el('td','',v||'—');td.setAttribute('data-label',headers[i]);return td})
+    const view=button('查看',()=>showDetail(policy))
+    view.setAttribute('aria-label','查看完整保单及电子保单原件')
+    const tr=el('tr','rowclick',...cells)
+    if(isLedger){
+      const toggle=button('展开更多',()=>setExpanded(!tr.classList.contains('is-expanded')),'btn mobile-expand')
+      toggle.setAttribute('aria-expanded','false')
+      function setExpanded(expanded){
+        tr.classList.toggle('is-expanded',expanded)
+        toggle.textContent=expanded?'收起信息':'展开更多'
+        toggle.setAttribute('aria-expanded',expanded?'true':'false')
+      }
+      tr.append(el('td','',el('div','card-actions',toggle,view)))
+      tr.onclick=event=>{
+        if(event.target.closest('button'))return
+        if(window.matchMedia && window.matchMedia('screen and (max-width:760px)').matches)setExpanded(!tr.classList.contains('is-expanded'))
+        else showDetail(policy)
+      }
+    }else{
+      tr.append(el('td','',view))
+      tr.onclick=event=>{if(!event.target.closest('button'))showDetail(policy)}
+    }
     body.append(tr)
   }
   const t=el('table','t',head,body)
@@ -653,11 +716,11 @@ function ledger(list){
       const coverage=coverageState(p,day)
       const status=coverage==='future'?'未到生效日':coverage==='expired'?'已过保障截止日':inPayWindow(p,day)?'合同缴费期内':info&&info.stop&&day>=info.stop?'合同缴费期满':coverage==='active'?'合同保障期间内':'日期异常'
       return {policy:p,values:[
-        el('div','',p.主险被保人,el('div','hint',p.家庭称呼),el('div','hint','投保人 '+p.投保人)),el('span','type',dotEl(typeColor(p.主险类型)),p.主险类型),
+        el('div','member-main',el('span','insured-name',p.主险被保人),el('div','hint family-role',p.家庭称呼),el('div','hint policy-holder','投保人 '+p.投保人)),el('span','type',dotEl(typeColor(p.主险类型)),p.主险类型),
         el('div','prod',el('div','p1',p.产品名称),el('div','p2',p.保险公司)),p.保单号,
-        [p.金额名称,p.金额数值].filter(Boolean).join(' '),
-        el('div','',[p.缴费方式==='趸交'?'趸交':p.缴费频率,p.币种,p.合同每期总保费].filter(Boolean).join(' '),el('div','hint',p.缴费期间原文)),
-        el('div','',inPayWindow(p,day)?info.currency+' '+money(info.fee*info.perYear):'—',el('div','hint',next?next.date:'未来12个月无计划缴费')),
+        el('div','',el('span','amount-label',p.金额名称),' ',el('span','amount-value',p.金额数值)),
+        el('div','',el('div','premium-main',[p.缴费方式==='趸交'?'趸交':p.缴费频率,p.币种,p.合同每期总保费].filter(Boolean).join(' ')),el('div','hint pay-term',p.缴费期间原文)),
+        el('div','',el('div','annual-amount',inPayWindow(p,day)?info.currency+' '+money(info.fee*info.perYear):'—'),el('div','hint next-payment',...(next?[el('span','mobile-next-label','下次预计：'),next.date]:['未来12个月无计划缴费']))),
         el('div','',p.生效日期,el('br',''),p.保障截止日期||p.保障期间原文),
         el('span','badge '+(coverage==='future'?'warn':coverage==='expired'?'dead':'ok'),status)]}
     }))

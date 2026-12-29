@@ -1,0 +1,6 @@
+{"width": 390, "notes": ["defaultHeight=512"], "errors": [], "version": "old"}
+{"width": 320, "notes": ["expandedHeight=504", "defaultHeight=249"], "errors": [], "version": "new"}
+{"width": 390, "notes": ["expandedHeight=514", "defaultHeight=257"], "errors": [], "version": "new"}
+{"width": 430, "notes": ["expandedHeight=514", "defaultHeight=257"], "errors": [], "version": "new"}
+{"width": 768, "notes": ["defaultHeight=88"], "errors": [], "version": "new"}
+{"width": 1280, "notes": ["defaultHeight=84"], "errors": [], "version": "new"}
