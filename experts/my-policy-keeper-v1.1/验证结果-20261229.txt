@@ -1,0 +1,47 @@
+模板版本 2026-12-29.2 sha256 562a025fb0c7100400c03f787c2315a659441c2d20b32b54f17c0fc9b7b0a22c 已准备 /var/folders/3t/cmwblgfs20lgbfgf1wtj5cgr0000gp/T/tmp_1tzvui8/deploy/spec.json
+模板版本 2026-12-29.2 sha256 562a025fb0c7100400c03f787c2315a659441c2d20b32b54f17c0fc9b7b0a22c 已准备 /var/folders/3t/cmwblgfs20lgbfgf1wtj5cgr0000gp/T/tmp_1tzvui8/update/update.json
+说明：以下对话确认、数据服务与文件均为脚本模拟，不代表实机验证通过。
+PASS ZIP 完整性
+PASS 模板一致
+PASS MANIFEST 与包内文件一致
+PASS ZIP 条目与 MANIFEST 一致
+PASS 版本比较按数字（.10 > .9，相同不算更新）
+PASS 空表 23 列
+PASS 正式模板无示例
+PASS 拒绝旧契约
+PASS 拒绝非只读契约
+PASS 拒绝外部脚本注入
+PASS 拒绝网络请求注入
+PASS 拒绝哈希不符
+PASS 拒绝缺少定位参数
+PASS 拒绝已存在的目标目录
+KS_WORKBENCH_DRYRUN_OK {"mode":"data_page","entities":["policies"],"data_tables":[],"entry_html":"index.html","warnings":["quality index.html PQ110 script#2: 内联脚本含 ES6+ 语法（let/const、箭头函数(=>)、async/await、展开运算符(...)），老 webview 可能不兼容；如需最大兼容请改用 var/function（不阻塞上传）","quality index.html PQ107 _state: 关联 database 但 query/addRecord 的错误处理未见用户可见提示（仅 console），失败时用户无感知，建议加错误态提示"],"quality_acked":[]}
+KS_WORKBENCH_CREATED {"mode":"data_page","page_id":"mock_page","page":{"id":"mock_page","url":"https://workbuddy.cn/space/d/mock_page"},"url":"https://workbuddy.cn/space/d/mock_page","publish_url":"","placement":{"space_id":"test_space","parent_id":"test_folder","source":"explicit"},"databases":{"policies":{"id":"mock_db_123456789012345678","url":""}},"existing_databases":[],"native_context":{},"data_tables":{},"native_relations":{},"verification":{},"actions":[],"upgraded":false,"version":null,"backend_saved":false,"relations":{"confirmed":["mock_db_123456789012345678"],"linked":["mock_db_123456789012345678"],"missing":[],"unverified":[]},"mount_failures":[],"seeds":[],"warnings":["quality index.html PQ110 script#2: 内联脚本含 ES6+ 语法（let/const、箭头函数(=>)、async/await、展开运算符(...)），老 webview 可能不兼容；如需最大兼容请改用 var/function（不阻塞上传）","quality index.html PQ107 _state: 关联 database 但 query/addRecord 的错误处理未见用户可见提示（仅 console），失败时用户无感知，建议加错误态提示"],"quality_acked":[]}
+KS_USER_REPLY	数据页「家庭保单管理工作台」已创建，已确认关联 1 张数据表，点击查看：https://workbuddy.cn/space/d/mock_page
+PASS 模拟部署替换真实格式 ID
+PASS 更新模式替换绑定 ID 且不生成创建 spec
+PASS 演示：读取、分页、筛选、搜索、详情、日期、保费
+PASS 打印：直接按 Ctrl+P 前按当前筛选重建打印区
+PASS 正式空态
+PASS 批量写入字段类型
+PASS 多页读取、保费、日期、趸交、原件定位
+PASS 日期边界：生效当天与截止当天计入，期外排除
+PASS 无效缴费方式与频率记入信息不全
+PASS 拒绝不安全链接（协议/域名/凭据/参数/路径）
+PASS 字段文本原样显示，不执行 HTML
+PASS 疑似重复记录（同保单号+生效日期+被保人）给出提示
+PASS 分页边界 10/11 条
+PASS 表头损坏
+PASS 服务不可用
+PASS 重复 ID
+PASS 空白金额与币种分开
+PASS 旧客户端给出升级提示
+PASS 原件未写入
+PASS 模拟：脚本层追加、重复跳过、手工录入
+PASS 模拟：补传与纠错
+PASS 重新打开页面核对写入结果
+PASS 模拟：未确认保留记录
+PASS 模拟：确认后仅移除目标行
+PASS 移除后刷新，其他记录保留
+PASS 共享原件名称、位置和内容不变
+共 40 项 PASS（脚本层与浏览器层模拟）

@@ -9,6 +9,10 @@
 | `my-policy-keeper.zip` | 专家包 v2.0.0（约 0.46 MB），含 `MANIFEST.json`、`prepare.py`、全部 references |
 | `README.md` | 本说明 |
 | `专家包安装与试用说明.md` | 安装、试用与地址 |
+| `verify.py` | 自检脚本（Python 3 + 无头 Chrome，共 40 项） |
+| `验证结果-20261229.txt` | `verify.py` 40 项 PASS 的原始输出 |
+| `补丁说明-评审整改-20261229.md` | 12-29 评审意见逐条对照（P0/P1/P2） |
+| `部署与使用验证-20261229.md` | 验证范围、未做项与预检提示 |
 
 ## 线上地址
 
