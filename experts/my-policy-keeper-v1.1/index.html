@@ -40,21 +40,22 @@
   <div class="top"><a href="../">← 返回专家目录</a></div>
   <div class="brand">安妈的小记录</div>
   <h1>家庭保单管理工作台 · 展示版 2.0.0</h1>
-  <p class="sub">模板 2026-12-29.2 · 契约 policy-display/v2（23 列单表）· 只读展示 + 确认后才增删展示行</p>
+  <p class="sub">模板 2026-12-29.3 · 契约 policy-display/v2（23 列单表）· 只读展示 + 确认后才增删展示行</p>
 
   <div class="panel">
     <span class="tag">首版展示方案优化版</span>
     <h2>先建空工作台，再一步步把保单放进来</h2>
-    <p>一个只读工作台读取一份 23 列的「保单清单」：按家人和险种查保单、查合同保费与主险金额、看重要日期、打开原件。管家只维护自己的展示清单，电子保单原件永远只读。</p>
+    <p>一个只读工作台读取一份 23 列的「保单清单」：四个页签（保单台账 / 缴费计划 / 结构分析 / 保单重要日期），按家人和险种查保单、查合同保费与主险金额、看未来 12 个月缴费日历与保费结构、打开原件。管家只维护自己的展示清单，电子保单原件永远只读。</p>
     <div class="links">
       <a class="btn primary" href="./demo.html">打开交互演示</a>
       <a class="btn" href="./my-policy-keeper.zip">下载专家包（v2.0.0）</a>
       <a class="btn" href="./专家包安装与试用说明.md">安装与试用说明</a>
     </div>
     <ul class="list">
-      <li><b>交互演示</b> <code>demo.html</code>：16 条虚构示例，只读；模板版本 2026-12-29.2</li>
-      <li><b>专家包</b> <code>my-policy-keeper.zip</code>：v2.0.0，约 0.46 MB，包内 <code>MANIFEST.json</code> 列出全部 sha256</li>
+      <li><b>交互演示</b> <code>demo.html</code>：16 条虚构示例，只读；模板版本 2026-12-29.3（含缴费计划、结构分析）</li>
+      <li><b>专家包</b> <code>my-policy-keeper.zip</code>：v2.0.0（模板 2026-12-29.3），约 0.46 MB，包内 <code>MANIFEST.json</code> 列出全部 sha256</li>
       <li><b>旧数据</b>：检测到旧版 20 列清单或旧页面时不写入、不迁移、不覆盖，先向你说明</li>
+      <li><b>口径说明</b>：缴费计划按缴费频率与生效日推算，清单不含缴费年限，以保单原件为准；结构分析只统计仍在保障期内的期交保单，趸交不计入年化</li>
       <li><b>首次上传前</b>：请确认家人授权、遮盖证件号/银行卡/健康信息，并自行备份原件</li>
     </ul>
   </div>

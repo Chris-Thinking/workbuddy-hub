@@ -159,7 +159,7 @@ with tempfile.TemporaryDirectory() as d:
         }};
         """.replace("ITEMS", json.dumps(items, ensure_ascii=False).replace("</", "<\\/")).replace("COLS", json.dumps(fields, ensure_ascii=False)).replace("MODE", json.dumps(mode)).replace("DBID", dbid)
         test = """
-        const verify=(condition)=>{if(!condition)throw Error('assertion failed')};
+        const verify=(condition,label)=>{if(!condition)throw Error('assertion failed'+(label?' ['+label+']':''))};
         const click=label=>Array.from(document.querySelectorAll('button')).find(x=>x.textContent===label).click();
         const body=()=>document.body.innerText;
         const done=msg=>{document.body.replaceChildren();let p=document.createElement('pre');p.textContent=msg;document.body.append(p)};
@@ -192,6 +192,34 @@ with tempfile.TemporaryDirectory() as d:
         click('查看');verify(body().includes('示例记录'));click('关闭')
         click('保单重要日期');verify(body().includes('保障截止'))
         click('清空筛选');click('仅看待核对');verify(filterRows().length===1)
+    """)
+    browser("演示：缴费计划与结构分析页签", demo, [], """
+        const kpi=Array.from(summarize(rows,today()).annual,([c,v])=>c+' '+money(v)).join(' · ');
+        click('缴费计划');
+        verify(document.querySelectorAll('.month').length===12 && document.querySelectorAll('.chart svg rect').length===12 && document.querySelectorAll('.months .mitem').length>0)
+        verify(body().includes('未来 12 个月缴费日历') && body().includes('按被保人 × 险种的年度保费') && body().includes('以原件为准'))
+        verify(document.body.textContent.includes(kpi) && document.body.textContent.includes('各险种合计'))
+        click('结构分析');
+        verify(document.querySelectorAll('.struct').length===1 && document.querySelectorAll('.donut svg').length===1 && document.querySelectorAll('.lgrow').length>=5 && document.querySelectorAll('.bars .track').length>=5)
+        verify(body().includes('年缴保费 '+kpi) && body().includes('结构速读') && body().includes('保费按险种占比') && body().includes('保费按成员分布'))
+        click('保单重要日期');verify(body().includes('保障截止'))
+        click('保单台账');verify(document.querySelectorAll('tbody tr').length===10)
+    """)
+    browser("缴费计划与结构分析口径（未来 12 个月、趸交、截止日、多人均分）", page, [], """
+        const mk=o=>Object.assign(Object.fromEntries(fields.map(k=>[k,''])),{币种:'CNY',缴费方式:'期交',缴费频率:'年缴',标记:'',主险类型:'重疾险',主险被保人:'甲',保障期间原文:'终身'},o);
+        const monthly=planBuckets([mk({'生效日期':'2020-01-01','合同每期总保费':'100','缴费频率':'月缴'})],'2026-01-15');
+        verify(monthly.length===12 && monthly.every(b=>b.items.length===1) && bucketTotals(monthly[0]).get('CNY')===10000)
+        const stop=planBuckets([mk({'生效日期':'2020-01-10','合同每期总保费':'100','缴费频率':'月缴','保障期间原文':'','保障截止日期':'2026-03-31'})],'2026-01-15');
+        verify(stop.slice(0,3).every(b=>b.items.length===1) && stop.slice(3).every(b=>!b.items.length))
+        const once=planBuckets([mk({'生效日期':'2026-02-01','合同每期总保费':'5000','缴费方式':'趸交'})],'2026-01-15');
+        verify(once.filter(b=>b.items.length).length===1 && once[1].items.length===1 && bucketTotals(once[1]).get('CNY')===500000)
+        const bad=planBuckets([mk({'生效日期':'2026-02-30','合同每期总保费':'100'}), mk({'生效日期':'2026-02-01','合同每期总保费':'','缴费方式':'期交'}), mk({'生效日期':'2026-02-01','合同每期总保费':'100','缴费频率':'周缴'})],'2026-01-15');
+        verify(bad.every(b=>!b.items.length))
+        const rowsA=[mk({'生效日期':'2025-01-01','合同每期总保费':'100','缴费频率':'月缴','主险被保人':'甲、乙'}), mk({'生效日期':'2025-01-01','合同每期总保费':'5000','缴费方式':'趸交'}), mk({'生效日期':'2020-01-01','合同每期总保费':'200','保障期间原文':'','保障截止日期':'2025-01-01'})];
+        const d=annualData(rowsA,'2026-01-15'), st=structureData(d,'CNY');
+        verify(d.single===1 && st.total===120000 && st.byMember.length===2 && st.byMember.every(x=>x.value===60000) && st.byType.length===1 && st.byType[0].label==='重疾险' && st.byType[0].count===1)
+        const odd=structureData(annualData([mk({'生效日期':'2025-01-01','合同每期总保费':'101','缴费频率':'月缴','主险被保人':'甲、乙'})],'2026-01-15'),'CNY');
+        verify(odd.total===121200 && odd.byMember.some(x=>x.label==='甲'&&x.value===60600) && odd.byMember.some(x=>x.label==='乙'&&x.value===60600))
     """)
     browser("打印：直接按 Ctrl+P 前按当前筛选重建打印区", demo, [], """
         click('仅看待核对');verify(filterRows().length===1)
@@ -275,6 +303,30 @@ with tempfile.TemporaryDirectory() as d:
     browser("重复 ID", page, records[:1] * 2, "verify(body().includes('记录 ID 缺失或重复'))")
     browser("空白金额与币种分开", page, [dict(records[0], 合同每期总保费=""), dict(records[1], 币种="USD")],
             "verify(body().includes('USD 1,200.00')&&body().includes('信息不全 1 条'))")
+    multi = [dict(row("c1", "200", "年缴"), 保障期间原文="终身"),
+             dict(row("u1", "100", "年缴"), 币种="USD", 保障期间原文="终身", 主险被保人="王五"),
+             dict(row("s1", "5000", "", 缴费方式="趸交"), 主险被保人="王五")]
+    browser("多币种分开统计，趸交不计入年化", page, multi, """
+        click('结构分析');
+        verify(document.querySelectorAll('.struct').length===2 && document.querySelector('.readout').textContent.includes('CNY 200.00'))
+        verify(body().includes('年缴保费 USD 100.00') && body().includes('另有趸交 1 张'))
+        click('缴费计划');
+        verify(body().includes('CNY 200.00 · USD 100.00'))
+    """)
+    xss = dict(row("x1", "100", "月缴"), 主险类型='<img src=x onerror="document.body.dataset.pwned=1">', 主险被保人='<b onmouseover=1>甲</b>')
+    browser("新页签不执行字段 HTML，打印仍输出清单", page, [xss], """
+        click('缴费计划');
+        verify(!document.querySelector('img') && !document.body.dataset.pwned, 'plan-img')
+        verify(body().includes('<img'), 'plan-text:'+body().replace(/\s+/g,' ').slice(-400))
+        verify(document.querySelector('.month.has')!==null, 'month-has')
+        click('结构分析');
+        verify(!document.querySelector('img') && !document.body.dataset.pwned, 'struct-img')
+        verify(body().includes('结构速读'), 'struct-read')
+        verify(body().includes('<img'), 'struct-text:'+body().replace(/\s+/g,' ').slice(-400))
+        window.dispatchEvent(new Event('beforeprint'));
+        verify(document.querySelectorAll('#print tbody tr').length===1, 'print-rows')
+        click('保单台账');verify(document.querySelectorAll('#list tbody tr').length===1, 'ledger-rows')
+    """)
     browser("旧客户端给出升级提示", page, [], "verify(body().includes('客户端版本过旧'))", "legacy")
     check("原件未写入", original.read_bytes() == before)
 
