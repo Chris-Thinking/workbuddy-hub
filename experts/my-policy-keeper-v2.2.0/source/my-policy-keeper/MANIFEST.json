@@ -1,0 +1,29 @@
+{
+  "name": "my-policy-keeper",
+  "version": "2.2.0",
+  "schema": "policy-display/v4",
+  "template": {
+    "path": "skills/policy-keeper/assets/demo-index.html",
+    "version": "2026-12-29.7",
+    "sha256": "1c01cc4f129cccfeaaa60f65ed3dd235489350f312493d5949652d6a1792eeb1"
+  },
+  "files": {
+    ".codebuddy-plugin/plugin.json": "d23dad69e2fdb73a0a8e0df5a247fbb01da739a85ac2e21e53b25ef608e6380d",
+    "README.md": "4d6a0c56e2f8b915a97864cb36efb891f15f4e8e3cdb5fdc4cdcfaa805e8b72a",
+    "agents/my-policy-keeper.md": "c3b6e9d69793b46565488d3540b699386933e0b32764e29209e2af32134987d5",
+    "avatars/expert.png": "d99cfd1e748835589a43fe39fd5bbefe0385fe3d47d2064f1f8fe596c050ae7a",
+    "skills/policy-keeper/SKILL.md": "1f12ce40eec2f027663017975d0132e44043ac9b24d89e9485b3c25e9ccf50fc",
+    "skills/policy-keeper/assets/demo-index.html": "1c01cc4f129cccfeaaa60f65ed3dd235489350f312493d5949652d6a1792eeb1",
+    "skills/policy-keeper/references/app-build.md": "dba64d6773a2d9863d6c93ca144b8cfcb5ab9ecc23d05b0a5963ebfd54a92d8f",
+    "skills/policy-keeper/references/app-source.md": "78cf6be18ce31dc2d42f27f36647c55910e00437832dee4dcf0d857d6e3d33fc",
+    "skills/policy-keeper/references/app-update.md": "2b8bbca31d8eb9e2abd2c12b2a489ab09e6f41cc9de0c90a03f7d3a32cab1f99",
+    "skills/policy-keeper/references/calculation-rules.md": "daa795ddcfe99db3fce6e77a6ffe71651c59ec0379b84e40f5a084a32a35daa4",
+    "skills/policy-keeper/references/ledger-schema.md": "f496042e97ce40a4cf6d7b066af51692d950c02c592e6ce1583600fe0d8b4d5b",
+    "skills/policy-keeper/references/onboarding.md": "d4be70e773f0faaa32a8babd1f3249b63ab326106b27ca3eafe6c84d81278d43",
+    "skills/policy-keeper/references/printable-pdf.md": "3917202b258fe146daf7b21d1398bce5aeb8565dcd38ae6587cbeaedb0df6b6d",
+    "skills/policy-keeper/references/records.md": "b7d2c8b592af19906ee146d16317961dea0e7404fbcc474a0c5907167b298701",
+    "skills/policy-keeper/references/reply-templates.md": "ceef14fada3c0080f2b314cd052237ab29b479c1115fa07567da0a75ba58b7cf",
+    "skills/policy-keeper/scripts/prepare.py": "db77c41ec0f262abacc66015ddb9e0beb3c73e4f5971fd783e979f5f926eaa42",
+    "skills/policy-keeper/scripts/validate_import.py": "d87c3433f578cad40a022239b5f271c9d1b47e9cdef09bc278fce43dfeed1467"
+  }
+}
