@@ -16,8 +16,10 @@ WorkBuddy 个人资源库：集中存放我自建的专家、技能、应用与�
 | 分类 | 项目 | 入口 | 演示 |
 |---|---|---|---|
 | `experts/` | 家庭保单管理工作台（家庭保险大管家）v1.4.3 | [experts/my-policy-keeper/](./experts/my-policy-keeper/) | [demo.html](./experts/my-policy-keeper/demo.html) |
+| `experts/` | 家庭保险大管家 · 展示版 2.1.0（只收 PDF 原件 · 22 列单表严格导入 · 四页签只读工作台） | [experts/my-policy-keeper-v2.1.0/](./experts/my-policy-keeper-v2.1.0/) | [demo.html](./experts/my-policy-keeper-v2.1.0/demo.html) |
 
 - 在线入口（Cloudflare Pages）：https://workbuddy-hub.pages.dev/experts/my-policy-keeper/
+- 展示版 2.1.0 入口：https://workbuddy-hub.pages.dev/experts/my-policy-keeper-v2.1.0/（旧目录 `experts/my-policy-keeper-v1.1/` 保留原始 1.1.0 及后续版本演进记录）
 - 交互演示备用镜像（jsDelivr）：https://cdn.jsdelivr.net/gh/Chris-Thinking/workbuddy-hub@main/experts/my-policy-keeper/demo.html
 
 ## 约定

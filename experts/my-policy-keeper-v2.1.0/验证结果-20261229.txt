@@ -1,0 +1,73 @@
+模板版本 2026-12-29.4 sha256 d3a6bb8532e7624d741aa3f3a49ce9f547f0ff82ce3a4cd2752a6a69883301ab 已准备 /var/folders/3t/cmwblgfs20lgbfgf1wtj5cgr0000gp/T/tmpe5j8c96d/deploy/spec.json
+模板版本 2026-12-29.4 sha256 d3a6bb8532e7624d741aa3f3a49ce9f547f0ff82ce3a4cd2752a6a69883301ab 已准备 /var/folders/3t/cmwblgfs20lgbfgf1wtj5cgr0000gp/T/tmpe5j8c96d/update/update.json
+说明：以下对话确认、数据服务与文件均为脚本模拟，不代表实机验证通过。
+PASS ZIP 完整性
+PASS 模板一致
+PASS MANIFEST 与包内文件一致
+PASS ZIP 条目与 MANIFEST 一致
+PASS 版本比较按数字（.10 > .9，相同不算更新）
+PASS 空表 22 列且无「标记」列
+PASS 正式模板无示例
+PASS 拒绝旧契约
+PASS 拒绝非只读契约
+PASS 拒绝外部脚本注入
+PASS 拒绝网络请求注入
+PASS 拒绝哈希不符
+PASS 拒绝缺少定位参数
+PASS 拒绝已存在的目标目录
+PASS 模拟部署替换真实格式 ID
+PASS 更新模式替换绑定 ID 且不生成创建 spec
+PASS 演示：读取、分页、筛选、搜索、详情、日期、保费
+PASS 演示：缴费计划与结构分析页签
+PASS 缴费计划与结构分析口径（未来 12 个月、趸交、截止日、多人均分）
+PASS 打印：直接按 Ctrl+P 前按当前筛选重建打印区
+PASS 正式空态
+PASS 批量写入字段类型
+PASS 多页读取、保费、日期、趸交、原件定位
+PASS 日期边界：生效当天与截止当天计入，期外排除
+PASS 无效缴费方式与频率记入信息不全
+PASS 拒绝不安全链接（协议/域名/凭据/参数/路径）
+PASS 字段文本原样显示，不执行 HTML
+PASS 疑似重复记录（同保单号+生效日期+被保人）给出提示
+PASS 分页边界 10/11 条
+PASS 表头损坏
+PASS 服务不可用
+PASS 重复 ID
+PASS 空白金额与币种分开
+PASS 多币种分开统计，趸交不计入年化
+PASS 新页签不执行字段 HTML，打印仍输出清单
+PASS 导入校验脚本在包内且 22 列一致
+PASS 导入校验：电子保单终身期交与纸质 PDF 趸交通过
+PASS 导入校验：缺原件链接或原件名称不通过
+PASS 导入校验：非 PDF 原件不通过
+PASS 导入校验：来源手工录入不通过
+PASS 导入校验：含表头之外的「标记」列不通过
+PASS 导入校验：记录 ID 非 UUID 不通过
+PASS 导入校验：主险类型不在枚举不通过
+PASS 导入校验：被保人与称呼人数不一致不通过
+PASS 导入校验：无效生效日期不通过
+PASS 导入校验：终身带截止日期不通过
+PASS 导入校验：非终身缺截止日期不通过
+PASS 导入校验：截止日期早于生效日期不通过
+PASS 导入校验：缴费方式不合法不通过
+PASS 导入校验：期交缺缴费频率不通过
+PASS 导入校验：趸交带缴费频率不通过
+PASS 导入校验：保费带千分位或为 0 不通过
+PASS 导入校验：币种格式不合法不通过
+PASS 导入校验：金额数值带单位不通过
+PASS 导入校验：不安全原件链接不通过
+PASS 导入校验：已登记重复（记录 ID / 同保单号+生效日期+被保人）拒绝
+PASS 导入校验：同一 PDF 同一位置重复拒绝
+PASS 导入校验：批次内重复拒绝
+PASS 导入校验命令行：存在未通过返回 3 并输出 accepted/rejected
+PASS 导入校验命令行：全部通过返回 0
+PASS 旧客户端给出升级提示
+PASS 原件未写入
+PASS 模拟：仅写入通过校验的记录，重复跳过
+PASS 模拟：依据原件纠错
+PASS 重新打开页面核对写入结果
+PASS 模拟：未确认保留记录
+PASS 模拟：确认后仅移除目标行
+PASS 移除后刷新，其他记录保留
+PASS 共享原件名称、位置和内容不变
+共 69 项 PASS（脚本层与浏览器层模拟）
