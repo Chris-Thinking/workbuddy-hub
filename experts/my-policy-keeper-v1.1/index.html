@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>家庭保单管理工作台 · 展示版 2.0.0</title>
+<style>
+  :root { --bg:#FBF7F3; --ink:#2B2622; --ink2:#5C534B; --brand:#D4453A; --line:#E2D5C9; --card:#FFFFFF; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font-family: "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+         line-height:1.7; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 56px 24px 72px; }
+  .top { font-size:13px; margin-bottom:26px; }
+  .top a { color:var(--ink2); text-decoration:none; }
+  .top a:hover { color:var(--brand); }
+  .brand { color:var(--brand); font-weight:600; letter-spacing:.08em; font-size:15px; }
+  h1 { font-size: 34px; margin: 14px 0 8px; letter-spacing:.01em; }
+  .sub { color:var(--ink2); margin: 0 0 32px; font-size:15px; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:18px;
+           padding:28px 28px 26px; box-shadow: 0 2px 10px rgba(43,38,34,.04); }
+  .tag { display:inline-block; font-size:12px; color:var(--brand); border:1px solid #F0C9C3;
+         background:#FDF3F1; border-radius:999px; padding:2px 10px; margin-bottom:12px; }
+  .panel h2 { font-size:22px; margin:0 0 10px; }
+  .panel p { margin:0 0 6px; color:var(--ink2); font-size:14.5px; }
+  .links { margin-top:20px; display:flex; flex-wrap:wrap; gap:10px; }
+  .btn { display:inline-block; font-size:14px; padding:9px 18px; border-radius:10px;
+         text-decoration:none; border:1px solid var(--line); color:var(--ink); background:#fff; }
+  .btn.primary { background:var(--brand); border-color:var(--brand); color:#fff; }
+  .list { margin:18px 0 0; padding:0; list-style:none; font-size:14px; color:var(--ink2); }
+  .list li { padding:7px 0; border-top:1px dashed var(--line); }
+  .list li:first-child { border-top:none; }
+  .list b { color:var(--ink); font-weight:600; }
+  .note { margin-top:36px; color:var(--ink2); font-size:13px; border-top:1px solid var(--line); padding-top:18px; }
+  .note code { background:#F3ECE5; padding:1px 6px; border-radius:5px; font-size:12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="../">← 返回专家目录</a></div>
+  <div class="brand">安妈的小记录</div>
+  <h1>家庭保单管理工作台 · 展示版 2.0.0</h1>
+  <p class="sub">模板 2026-12-29.2 · 契约 policy-display/v2（23 列单表）· 只读展示 + 确认后才增删展示行</p>
+
+  <div class="panel">
+    <span class="tag">首版展示方案优化版</span>
+    <h2>先建空工作台，再一步步把保单放进来</h2>
+    <p>一个只读工作台读取一份 23 列的「保单清单」：按家人和险种查保单、查合同保费与主险金额、看重要日期、打开原件。管家只维护自己的展示清单，电子保单原件永远只读。</p>
+    <div class="links">
+      <a class="btn primary" href="./demo.html">打开交互演示</a>
+      <a class="btn" href="./my-policy-keeper.zip">下载专家包（v2.0.0）</a>
+      <a class="btn" href="./专家包安装与试用说明.md">安装与试用说明</a>
+    </div>
+    <ul class="list">
+      <li><b>交互演示</b> <code>demo.html</code>：16 条虚构示例，只读；模板版本 2026-12-29.2</li>
+      <li><b>专家包</b> <code>my-policy-keeper.zip</code>：v2.0.0，约 0.46 MB，包内 <code>MANIFEST.json</code> 列出全部 sha256</li>
+      <li><b>旧数据</b>：检测到旧版 20 列清单或旧页面时不写入、不迁移、不覆盖，先向你说明</li>
+      <li><b>首次上传前</b>：请确认家人授权、遮盖证件号/银行卡/健康信息，并自行备份原件</li>
+    </ul>
+  </div>
+
+  <div class="note">
+    演示页为虚构示例数据，仅作界面与交互展示。工作台只整理保单明确记载的信息，不解读条款，不提供投保、产品比较或理赔建议；仅限本人使用，请勿公开发布页面。<br>© 安妈的小记录 · 保留所有权利。
+  </div>
+</div>
+</body>
+</html>
