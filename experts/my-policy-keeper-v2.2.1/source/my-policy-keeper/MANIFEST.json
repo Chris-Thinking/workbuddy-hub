@@ -1,0 +1,32 @@
+{
+  "name": "my-policy-keeper",
+  "version": "2.2.1",
+  "schema": "policy-display/v4",
+  "template": {
+    "path": "skills/policy-keeper/assets/demo-index.html",
+    "version": "2026-12-30.1",
+    "sha256": "a631a69e75a6d8060644ee3b0f3c93902f9fc9209092d7575d2aa549838d7406"
+  },
+  "files": {
+    ".codebuddy-plugin/plugin.json": "38b7ef8d5dbdd6f3a8dda77cdf84ddcfefd4012a34fe24d6b7afd7c66a197e64",
+    "README.md": "f0e0266de1a8b066ed04375095b886bd2f9b807ef38c26788a8647531fb0af9e",
+    "agents/my-policy-keeper.md": "e021fde7f9a3b190cc2a9b1172f211865a2fb90178407af24c8feb9b43102eb2",
+    "avatars/expert.png": "d99cfd1e748835589a43fe39fd5bbefe0385fe3d47d2064f1f8fe596c050ae7a",
+    "skills/policy-keeper/SKILL.md": "859c75e306b8b7e0617c4e08dd8eb327b4498f68464a5e26c63bbd519095805d",
+    "skills/policy-keeper/assets/demo-index.html": "a631a69e75a6d8060644ee3b0f3c93902f9fc9209092d7575d2aa549838d7406",
+    "skills/policy-keeper/references/app-build.md": "bffc9aa47764d16764e2ab1d4ce4aad47e390df9a823dd536e688cfbd5d26134",
+    "skills/policy-keeper/references/app-source.md": "50d0c945154eedff61a98cbbb05790dc4afbe67780341a8f90c3257b17af3ea9",
+    "skills/policy-keeper/references/app-update.md": "0681b9f75d78e3a5bc1cf15d9f6c349dfe42e335a79e6cc6615500097ce60604",
+    "skills/policy-keeper/references/calculation-rules.md": "5c29d30591f91f935a8fc508f525738d77e611b29e7598dd2e82d0321dcbac02",
+    "skills/policy-keeper/references/ledger-schema.md": "f1bbfb6b27725856e088aba0bcef5ca65d4e7ae2c86e1f1f50e35d32daa6ea21",
+    "skills/policy-keeper/references/onboarding.md": "ebe355073817bb3d095f427141912bf7ddee0cccce7eaa52d2dddae50f0e32f0",
+    "skills/policy-keeper/references/printable-pdf.md": "3917202b258fe146daf7b21d1398bce5aeb8565dcd38ae6587cbeaedb0df6b6d",
+    "skills/policy-keeper/references/records.md": "e009de8678edf0030094e1156b419b668ab2503b1728868b5363a7b483935ee2",
+    "skills/policy-keeper/references/removals.md": "638f9c69449d2fcaabcbd68189f0bcde97d41e7e203a205d3a29a1f0d3c372e1",
+    "skills/policy-keeper/references/reply-templates.md": "d176b4b59b128b31615aca3644208fcf6e0bf4801ae22223cc8671c2f465182f",
+    "skills/policy-keeper/scripts/check_release.py": "6ed0fe03d02dfd4791aecbd4a5e83d510d34f928271eb70d0b33a7b3f6c4b797",
+    "skills/policy-keeper/scripts/prepare.py": "0256a3d464bbd9d9e3aff20178738f311db45aa1f965af09b088bdafe614f6cb",
+    "skills/policy-keeper/scripts/removal_registry.py": "b0ffe3c769afb51f3047320cd21a40d77c25e4b494ee14940e409d9161f90dff",
+    "skills/policy-keeper/scripts/validate_import.py": "74dccc33b25384d15926a5c96e646edbacf457ede64efa1f78fb62dfb082448f"
+  }
+}
