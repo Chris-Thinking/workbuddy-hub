@@ -249,7 +249,10 @@ with tempfile.TemporaryDirectory() as d:
         click('林晓薇');verify(filterRows().some(p=>p.主险被保人.includes('、')))
         click('清空筛选');click('缴费计划');verify(body().includes('未来 12 个月缴费日历')&&document.querySelector('.month.has'))
         click('结构分析');verify(document.querySelector('.donut svg')&&body().includes('结构速读'))
-        click('保单重要日期');verify(body().includes('预计缴费'))
+        click('保单重要日期');verify(body().includes('预计缴费')&&body().includes('项合同日期'));
+        const upcoming=document.querySelector('.date-table tbody tr');verify(upcoming&&upcoming.querySelectorAll('td').length===6);
+        upcoming.querySelector('button').click();verify(document.querySelector('dialog a').download==='示例电子保单-仅演示.pdf');click('关闭');
+        const history=document.querySelector('#list details');verify(history&&!history.open);history.open=true;verify(history.querySelector('.date-table tbody tr'));history.open=false
         click('保单清单');click('查看');verify(body().includes('示例记录'));
         const link=document.querySelector('dialog a');verify(link.textContent==='查看 / 下载电子保单（PDF）' && link.download==='示例电子保单-仅演示.pdf' && atob(link.href.split(',')[1]).startsWith('%PDF-'),'demo PDF');
         click('关闭')
