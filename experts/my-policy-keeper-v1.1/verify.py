@@ -1,4 +1,4 @@
-"""家庭保险大管家 2.0.0 本地验证脚本。
+"""家庭保险大管家 2.1.0 本地验证脚本。
 
 说明：对话确认、数据服务、文件均由本脚本模拟，结果为“脚本层 + 浏览器层”验证，
 不代表真实专家对话、OCR、权限或线上部署验证通过。
@@ -81,7 +81,7 @@ with tempfile.TemporaryDirectory() as d:
                     "--space-id", "test_space", "--parent-id", "test_folder"], check=True)
     spec = json.loads((build / "spec.json").read_text())
     fields = list(spec["entities"][0]["properties"])
-    check("空表 23 列", len(fields) == 23 and not spec["entities"][0].get("records"))
+    check("空表 22 列且无「标记」列", len(fields) == 22 and "标记" not in fields and not spec["entities"][0].get("records"))
     prod = (build / "index.html").read_text()
     check("正式模板无示例", 'id="seed"' not in prod and "data-mode=\"demo\"" not in prod
           and not re.search(r'"demo\d+"', prod) and spec["space_id"] == "test_space"
@@ -96,7 +96,7 @@ with tempfile.TemporaryDirectory() as d:
                              stderr=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
         return res.returncode != 0 and not out.exists()
 
-    check("拒绝旧契约", rejects("bad_schema", orig.replace("policy-display/v2", "policy-display/v1.1"),
+    check("拒绝旧契约", rejects("bad_schema", orig.replace("policy-display/v3", "policy-display/v2"),
                                 "--space-id", "s", "--parent-id", "p"))
     check("拒绝非只读契约", rejects("bad_mode", orig.replace('"mode":"read-only"', '"mode":"read-write"'),
                                     "--space-id", "s", "--parent-id", "p"))
@@ -153,7 +153,7 @@ with tempfile.TemporaryDirectory() as d:
         if(mode==='legacy'){Object.defineProperty(HTMLDialogElement.prototype,'showModal',{value:undefined,configurable:true})}
         window.__SMART_PAGE__={database:{
           getSchema:async({databaseId})=>{if(databaseId!=='DBID'||mode==='offline')throw Error('offline');
-            return {properties:columns.slice(0,mode==='bad'?-1:23).map(name=>({name,type:'text'}))}},
+            return {properties:columns.slice(0,mode==='bad'?-1:22).map(name=>({name,type:'text'}))}},
           query:async({startCursor})=>{let i=Number(startCursor||0);
             return {results:records.slice(i,i+2),hasMore:i+2<records.length,nextCursor:String(i+2)}}
         }};
@@ -191,7 +191,10 @@ with tempfile.TemporaryDirectory() as d:
         verify(!document.querySelector('.card .card') && filterRows().length>0)
         click('查看');verify(body().includes('示例记录'));click('关闭')
         click('保单重要日期');verify(body().includes('保障截止'))
-        click('清空筛选');click('仅看待核对');verify(filterRows().length===1)
+        click('清空筛选');
+        verify(document.querySelectorAll('.kpi').length===2 && !body().includes('待核对') && !body().includes('手工录入'))
+        verify(!Array.from(document.querySelectorAll('#list thead th')).some(th=>th.textContent==='标记'))
+        verify(rows.every(p=>!('标记' in p)) && rows.every(p=>p.来源==='示例'))
     """)
     browser("演示：缴费计划与结构分析页签", demo, [], """
         const kpi=Array.from(summarize(rows,today()).annual,([c,v])=>c+' '+money(v)).join(' · ');
@@ -206,7 +209,7 @@ with tempfile.TemporaryDirectory() as d:
         click('保单台账');verify(document.querySelectorAll('tbody tr').length===10)
     """)
     browser("缴费计划与结构分析口径（未来 12 个月、趸交、截止日、多人均分）", page, [], """
-        const mk=o=>Object.assign(Object.fromEntries(fields.map(k=>[k,''])),{币种:'CNY',缴费方式:'期交',缴费频率:'年缴',标记:'',主险类型:'重疾险',主险被保人:'甲',保障期间原文:'终身'},o);
+        const mk=o=>Object.assign(Object.fromEntries(fields.map(k=>[k,''])),{币种:'CNY',缴费方式:'期交',缴费频率:'年缴',主险类型:'重疾险',主险被保人:'甲',保障期间原文:'终身'},o);
         const monthly=planBuckets([mk({'生效日期':'2020-01-01','合同每期总保费':'100','缴费频率':'月缴'})],'2026-01-15');
         verify(monthly.length===12 && monthly.every(b=>b.items.length===1) && bucketTotals(monthly[0]).get('CNY')===10000)
         const stop=planBuckets([mk({'生效日期':'2020-01-10','合同每期总保费':'100','缴费频率':'月缴','保障期间原文':'','保障截止日期':'2026-03-31'})],'2026-01-15');
@@ -222,9 +225,10 @@ with tempfile.TemporaryDirectory() as d:
         verify(odd.total===121200 && odd.byMember.some(x=>x.label==='甲'&&x.value===60600) && odd.byMember.some(x=>x.label==='乙'&&x.value===60600))
     """)
     browser("打印：直接按 Ctrl+P 前按当前筛选重建打印区", demo, [], """
-        click('仅看待核对');verify(filterRows().length===1)
+        click('周秀兰');verify(filterRows().length===1)
         window.dispatchEvent(new Event('beforeprint'));
-        verify(document.querySelectorAll('#print tbody tr').length===1 && document.getElementById('print').textContent.includes('待核对'))
+        verify(document.querySelectorAll('#print tbody tr').length===1 && document.getElementById('print').textContent.includes('周秀兰'))
+        verify(!document.getElementById('print').textContent.includes('标记'))
         click('清空筛选');window.dispatchEvent(new Event('beforeprint'));
         verify(document.querySelectorAll('#print tbody tr').length===16 && document.getElementById('print').textContent.includes('16 条'))
         window.print=()=>{};click('打印清单 / 另存 PDF');verify(document.querySelectorAll('#print tbody tr').length===16)
@@ -281,7 +285,7 @@ with tempfile.TemporaryDirectory() as d:
     links_rows = [dict(row("l%d" % i, "100", "年缴"), 文件标识=url) for i, url in enumerate(bad_links, start=1)]
     browser("拒绝不安全链接（协议/域名/凭据/参数/路径）", page, links_rows, """
         for (const p of rows) { showDetail(p); const dlg=document.querySelector('dialog');
-          verify(!dlg.querySelector('a') && dlg.querySelector('.mfoot').textContent.includes('暂无可用原件')); dlg.close(); dlg.remove() }
+          verify(!dlg.querySelector('a') && dlg.querySelector('.mfoot').textContent.includes('原件链接无效或缺失')); dlg.close(); dlg.remove() }
     """)
     inject = dict(row("x1", "100", "年缴"), 产品名称='<img src=x onerror="document.body.dataset.pwned=1">',
                   备注='<script>document.body.dataset.pwned=2</script>')
@@ -317,16 +321,82 @@ with tempfile.TemporaryDirectory() as d:
     browser("新页签不执行字段 HTML，打印仍输出清单", page, [xss], """
         click('缴费计划');
         verify(!document.querySelector('img') && !document.body.dataset.pwned, 'plan-img')
-        verify(body().includes('<img'), 'plan-text:'+body().replace(/\s+/g,' ').slice(-400))
+        verify(body().includes('<img'), 'plan-text:'+body().replace(/\\s+/g,' ').slice(-400))
         verify(document.querySelector('.month.has')!==null, 'month-has')
         click('结构分析');
         verify(!document.querySelector('img') && !document.body.dataset.pwned, 'struct-img')
         verify(body().includes('结构速读'), 'struct-read')
-        verify(body().includes('<img'), 'struct-text:'+body().replace(/\s+/g,' ').slice(-400))
+        verify(body().includes('<img'), 'struct-text:'+body().replace(/\\s+/g,' ').slice(-400))
         window.dispatchEvent(new Event('beforeprint'));
         verify(document.querySelectorAll('#print tbody tr').length===1, 'print-rows')
         click('保单台账');verify(document.querySelectorAll('#list tbody tr').length===1, 'ledger-rows')
     """)
+    # 导入校验脚本：只接受完整、来源为 PDF、无重复的 22 列记录
+    validate = skill / "scripts/validate_import.py"
+    vspec = importlib.util.spec_from_file_location("validate_import", validate)
+    vi = importlib.util.module_from_spec(vspec)
+    vspec.loader.exec_module(vi)
+    check("导入校验脚本在包内且 22 列一致", vi.FIELDS == fields and len(fields) == 22)
+
+    def good(**kw):
+        rec = {"记录 ID": "11111111-1111-4111-8111-111111111111", "保单号": "0099", "保险公司": "弘安人寿",
+               "产品名称": "测试重疾", "主险类型": "重疾险", "投保人": "张三", "主险被保人": "张三、李四",
+               "家庭称呼": "本人、配偶", "生效日期": "2024-01-01", "保障期间原文": "终身", "保障截止日期": "",
+               "缴费方式": "期交", "缴费频率": "年缴", "合同每期总保费": "1000", "币种": "CNY",
+               "金额名称": "基本保险金额（万元）", "金额数值": "30",
+               "文件标识": "https://workbuddy.cn/space/d/abc123", "原件名称": "保单.pdf",
+               "页码或位置": "", "来源": "电子保单", "备注": ""}
+        rec.update(kw)
+        return rec
+
+    def why(record):
+        res = vi.validate([record])
+        return res["rejected"][0]["reasons"] if res["rejectedCount"] else []
+
+    def has(reasons, *needles):
+        return any(all(n in r for n in needles) for r in reasons)
+
+    paper = good(**{"记录 ID": "22222222-2222-4222-8222-222222222222", "保单号": "0100", "原件名称": "纸质扫描.pdf",
+                    "来源": "纸质保单", "缴费方式": "趸交", "缴费频率": "", "保障期间原文": "10年",
+                    "保障截止日期": "2034-01-01"})
+    check("导入校验：电子保单终身期交与纸质 PDF 趸交通过", vi.validate([good(), paper])["ok"]
+          and vi.validate([good(), paper])["acceptedCount"] == 2)
+    r = why(good(文件标识="", 原件名称=""))
+    check("导入校验：缺原件链接或原件名称不通过", has(r, "缺少必填项", "文件标识") and has(r, "缺少必填项", "原件名称"))
+    check("导入校验：非 PDF 原件不通过", has(why(good(原件名称="保单照片.jpg")), "PDF"))
+    check("导入校验：来源手工录入不通过", has(why(good(来源="手工录入")), "来源"))
+    check("导入校验：含表头之外的「标记」列不通过", has(vi.validate([dict(good(), 标记="待核对")])["rejected"][0]["reasons"], "表头之外", "标记"))
+    check("导入校验：记录 ID 非 UUID 不通过", has(why(good(**{"记录 ID": "demo1"})), "UUID"))
+    check("导入校验：主险类型不在枚举不通过", has(why(good(主险类型="宠物险")), "主险类型"))
+    check("导入校验：被保人与称呼人数不一致不通过", has(why(good(家庭称呼="本人")), "数量不一致"))
+    check("导入校验：无效生效日期不通过", has(why(good(生效日期="2026-02-30")), "生效日期"))
+    check("导入校验：终身带截止日期不通过", has(why(good(保障截止日期="2030-01-01")), "终身", "留空"))
+    check("导入校验：非终身缺截止日期不通过", has(why(good(保障期间原文="10年")), "保障截止日期"))
+    check("导入校验：截止日期早于生效日期不通过", has(why(good(保障期间原文="10年", 保障截止日期="2023-12-31")), "早于"))
+    check("导入校验：缴费方式不合法不通过", has(why(good(缴费方式="分期")), "缴费方式"))
+    check("导入校验：期交缺缴费频率不通过", has(why(good(缴费频率="")), "缴费频率"))
+    check("导入校验：趸交带缴费频率不通过", has(why(good(缴费方式="趸交", 缴费频率="年缴")), "趸交", "留空"))
+    check("导入校验：保费带千分位或为 0 不通过", has(why(good(合同每期总保费="1,000")), "合同每期总保费") and has(why(good(合同每期总保费="0")), "合同每期总保费"))
+    check("导入校验：币种格式不合法不通过", has(why(good(币种="rmb")), "币种"))
+    check("导入校验：金额数值带单位不通过", has(why(good(金额数值="30万")), "金额数值"))
+    check("导入校验：不安全原件链接不通过", has(why(good(文件标识="http://evil.example/x")), "文件标识"))
+    check("导入校验：已登记重复（记录 ID / 同保单号+生效日期+被保人）拒绝",
+          vi.validate([good(), good(**{"记录 ID": "33333333-3333-4333-8333-333333333333"})], [good()])["rejectedCount"] == 2)
+    same_file = [good(页码或位置="第1-2页"), good(**{"记录 ID": "44444444-4444-4444-8444-444444444444", "保单号": "0101", "页码或位置": "第1-2页"})]
+    r = vi.validate(same_file)
+    check("导入校验：同一 PDF 同一位置重复拒绝", r["acceptedCount"] == 1 and r["rejectedCount"] == 1 and has(r["rejected"][0]["reasons"], "位置"))
+    batch_dup = [good(), good(**{"记录 ID": "55555555-5555-4555-8555-555555555555"})]
+    r = vi.validate(batch_dup)
+    check("导入校验：批次内重复拒绝", r["acceptedCount"] == 1 and r["rejectedCount"] == 1 and has(r["rejected"][0]["reasons"], "本次其他候选"))
+    cand_file = tmp / "candidates.json"; existing_file = tmp / "existing.json"
+    cand_file.write_text(json.dumps([good(), good(来源="手工录入")], ensure_ascii=False), encoding="utf-8")
+    existing_file.write_text("[]", encoding="utf-8")
+    res = subprocess.run([sys.executable, str(validate), str(cand_file), "--existing", str(existing_file)], capture_output=True, text=True)
+    out = json.loads(res.stdout)
+    check("导入校验命令行：存在未通过返回 3 并输出 accepted/rejected", res.returncode == 3 and out["acceptedCount"] == 1 and out["rejectedCount"] == 1)
+    cand_file.write_text(json.dumps([good()], ensure_ascii=False), encoding="utf-8")
+    res = subprocess.run([sys.executable, str(validate), str(cand_file)], capture_output=True, text=True)
+    check("导入校验命令行：全部通过返回 0", res.returncode == 0 and json.loads(res.stdout)["ok"])
     browser("旧客户端给出升级提示", page, [], "verify(body().includes('客户端版本过旧'))", "legacy")
     check("原件未写入", original.read_bytes() == before)
 
@@ -367,28 +437,26 @@ with tempfile.TemporaryDirectory() as d:
         if payload:
             command(add, "--records", json.dumps(payload))
 
-    manual = dict(row("6", "1200", "年缴"), 来源="手工录入", 文件标识="", 原件名称="")
-    add_rows([records[0], records[1], manual])
-    add_rows([records[0]])
-    check("模拟：脚本层追加、重复跳过、手工录入", len(current()) == 3)
+    add_rows([records[0], records[1]])
+    add_rows([records[0], records[1]])
+    check("模拟：仅写入通过校验的记录，重复跳过", len(current()) == 2 and all(r.get("文件标识") and r.get("原件名称", "").endswith(".pdf") for r in current()))
 
     def change(rid, fields):
         command(edit, "--records", json.dumps([{"record_id": rid, "properties": {k: {"text": v} for k, v in fields.items()}}]))
 
-    change("row-6", {"文件标识": records[0]["文件标识"], "原件名称": original.name, "来源": "手工录入，已关联电子保单"})
     change("row-2", {"合同每期总保费": "120"})
-    check("模拟：补传与纠错", len(current()) == 3 and data["row-2"]["合同每期总保费"] == "120" and data["row-6"]["文件标识"])
-    browser("重新打开页面核对写入结果", page, current(), "verify(rows.length===3 && body().includes('8,140.00'))")
+    check("模拟：依据原件纠错", len(current()) == 2 and data["row-2"]["合同每期总保费"] == "120" and data["row-1"]["合同每期总保费"] == "5500")
+    browser("重新打开页面核对写入结果", page, current(), "verify(rows.length===2 && body().includes('6,940.00'))")
 
     def remove(confirmed):
         if confirmed:
             command(delete, "--record-ids", json.dumps(["row-1"]))
 
     remove(False)
-    check("模拟：未确认保留记录", len(current()) == 3)
+    check("模拟：未确认保留记录", len(current()) == 2)
     remove(True)
-    check("模拟：确认后仅移除目标行", len(current()) == 2 and "row-1" not in data and data["row-2"]["文件标识"] == records[0]["文件标识"])
-    browser("移除后刷新，其他记录保留", page, current(), "verify(rows.length===2 && body().includes('2,640.00'))")
+    check("模拟：确认后仅移除目标行", len(current()) == 1 and "row-1" not in data and data["row-2"]["文件标识"] == records[0]["文件标识"])
+    browser("移除后刷新，其他记录保留", page, current(), "verify(rows.length===1 && body().includes('1,440.00'))")
     check("共享原件名称、位置和内容不变", original.read_bytes() == before)
 
 print("共 %d 项 PASS（脚本层与浏览器层模拟）" % len(passed))
