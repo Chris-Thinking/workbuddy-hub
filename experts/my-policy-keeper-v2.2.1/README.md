@@ -13,6 +13,7 @@
 - my-policy-keeper.zip：专家包，内含 MANIFEST.json；source/my-policy-keeper：可编辑源码
 - verify.py：本地合成验证；验证结果-20261230.txt：71项本地测试输出
 - 评审与验证-20261230.md：本次问题、修复及验收说明
+- 评审整改说明-20261230.md：评审问题逐条对照（已整改 P2-1~P2-4、待整改 P2-5~P2-8、可选 P3）
 - 专家包安装与试用说明.md：安装、试用与验收步骤
 - workbench-release.json：本版本对应的正式发布清单（与 `experts/my-policy-keeper-workbench-release.json` 一致）
 
