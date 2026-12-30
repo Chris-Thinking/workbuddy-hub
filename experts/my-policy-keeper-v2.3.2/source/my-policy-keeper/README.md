@@ -13,14 +13,14 @@
 
 ## 版本与身份
 
-- 版本 2.3.2，模板 2026-12-30.4，契约 policy-display/v4（26 列，无「标记」列）。仍使用内部标识 my-policy-keeper、专家名「家庭保险大管家」、profession「AI 家庭保单整理助手」，属于**替代升级**而非并行新产品：安装或上架前请确认不会与仍在使用 1.x 的旧数据混用。
+- 版本 2.3.2，模板 2026-12-30.5，契约 policy-display/v4（26 列，无「标记」列）。仍使用内部标识 my-policy-keeper、专家名「家庭保险大管家」、profession「AI 家庭保单整理助手」，属于**替代升级**而非并行新产品：安装或上架前请确认不会与仍在使用 1.x 的旧数据混用。
 - **旧数据保护**：遇到旧版 22 列 policy-display/v3 清单、旧版 20 列清单（1.x）、23 列草稿（policy-display/v2）或旧契约页面时不写入、不迁移、不覆盖、不改名，按 references/onboarding.md 第 2 条提示用户并等待选择。旧版 1.4.3（family-insurance/v1，20 列）与本版字段不兼容，不能在旧表上直接升级。
 - 最低客户端：需要支持 `replaceChildren`、`flatMap`、`<dialog>` 的 WorkBuddy 客户端；缺失时页面会提示升级而不是白屏。
 
 ## 目录与校验
 
-- `skills/policy-keeper/assets/demo-index.html`：公开 demo 与包内兜底模板（二者字节一致）；左上角 logo 为安妈头像托管图（`prepare.py` 的 `LOGO_IMAGE_URL`，随 spec.json 的 `trusted_image_urls` 提交）。
-- `avatars/expert.png`：专家头像（安妈头像适配近景版，512×512 PNG）。
+- `skills/policy-keeper/assets/demo-index.html`：公开 demo 与包内兜底模板（二者字节一致）；左上角 logo 为安妈头像，引用 GitHub 仓库内同一头像文件（`prepare.py` 的 `LOGO_IMAGE_URL` = `https://workbuddy-hub.pages.dev/experts/my-policy-keeper-v2.3.2/source/my-policy-keeper/avatars/expert.png`，随 spec.json 的 `trusted_image_urls` 提交）。
+- `avatars/expert.png`：专家头像（安妈头像适配近景版，512×512 PNG）；同时是页面左上角 logo 的远端来源文件。
 - `skills/policy-keeper/scripts/prepare.py`：只读校验模板（契约、只读模式、26 列、危险写法、可选 sha256 白名单），清除示例生成 `spec.json`；`--database-id` 生成更新用前端，`--compare` 比较版本，`--check` 只校验。
 - `skills/policy-keeper/scripts/validate_import.py`：导入前只读校验，逐条返回 accepted / rejected 及原因（必填、日期、缴费、金额、PDF 原件链接、来源、去重）；不通过的不写入清单。
 - `MANIFEST.json`：包内每个文件的 sha256，以及模板版本与 `template.sha256`（线上模板来源校验用）。

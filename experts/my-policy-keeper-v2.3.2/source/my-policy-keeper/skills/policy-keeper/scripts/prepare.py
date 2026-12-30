@@ -12,8 +12,9 @@ SCHEMA = "policy-display/v4"
 VERSION_RE = r"20\d\d-\d\d-\d\d\.\d+"
 # 与 removal_registry.py 的 DATABASE_ID_RE 及 valid_database_id 保持一致（8–64 位，字母或数字开头）。
 DATABASE_ID_RE = r"[A-Za-z0-9][A-Za-z0-9_-]{7,63}"
-# 安妈头像（平台托管图）：模板左上角 logo 引用，创建 spec 需作为可信图片地址一并提交。
-LOGO_IMAGE_URL = "https://workbuddy-space-static.codebuddy.work/image/Bd168dnL6pi9NbhL4Cr2Z3.png"
+# 安妈头像（GitHub 仓库内头像文件，经 workbuddy-hub.pages.dev 站点提供）：
+# 模板左上角 logo 引用，创建 spec 需作为可信图片地址一并提交。
+LOGO_IMAGE_URL = "https://workbuddy-hub.pages.dev/experts/my-policy-keeper-v2.3.2/source/my-policy-keeper/avatars/expert.png"
 
 
 def valid_database_id(value):

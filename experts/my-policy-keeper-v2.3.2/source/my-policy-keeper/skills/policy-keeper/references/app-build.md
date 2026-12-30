@@ -10,7 +10,7 @@
 
    prepare.py 只接受契约 policy-display/v4、mode=read-only、26 列顺序一致、含唯一数据入口的模板；拒绝外部脚本、iframe、表单、网络请求、eval、innerHTML 等未核实内容；示例清除不完整或目标目录已存在时失败且不留下半成品。
 
-2. 生成的 index.html 为 private 模式，去除示例，使用 WorkBuddy Database SDK 只读查询。spec.json 指定一个 policies 实体，26 个文本列，零初始记录，space_id 与 parent_id 取自参数，并在 `trusted_image_urls` 中附带左上角 logo 头像的可信图片地址（`prepare.py` 的 `LOGO_IMAGE_URL`，平台托管图；创建时随 spec 原样提交，不要改动地址、不要改写成 base64 或本地路径）。不要将用户真实数据写进 HTML。
+2. 生成的 index.html 为 private 模式，去除示例，使用 WorkBuddy Database SDK 只读查询。spec.json 指定一个 policies 实体，26 个文本列，零初始记录，space_id 与 parent_id 取自参数，并在 `trusted_image_urls` 中附带左上角 logo 头像的可信图片地址（`prepare.py` 的 `LOGO_IMAGE_URL`，即 GitHub 仓库内 `avatars/expert.png` 经 workbuddy-hub.pages.dev 提供的公开地址；创建时随 spec 原样提交，不要改动地址、不要改写成 base64 或本地路径）。不要将用户真实数据写进 HTML。
 3. 在创建前运行预检。仅在用户明确要求初始化、目标空间/目录无歧义且预检通过后才创建；旧资产冲突需另行明确确认。路径按内置技能实际位置替换。
 
    ```sh

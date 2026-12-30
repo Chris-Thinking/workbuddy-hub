@@ -1,5 +1,5 @@
-模板版本 2026-12-30.4 sha256 969c041a7854d196acce6d29eeba172d37ca0be86f4326bee383448e3ae7fc8f 已准备 /var/folders/3t/cmwblgfs20lgbfgf1wtj5cgr0000gp/T/tmpc4n1tx0i/deploy/spec.json
-模板版本 2026-12-30.4 sha256 969c041a7854d196acce6d29eeba172d37ca0be86f4326bee383448e3ae7fc8f 已准备 /var/folders/3t/cmwblgfs20lgbfgf1wtj5cgr0000gp/T/tmpc4n1tx0i/update/update.json
+模板版本 2026-12-30.5 sha256 dae48846dcd5e0b2facfc5f92318a2f25c2892cb3bf6f02f4e4ac425fc5cb712 已准备 /var/folders/3t/cmwblgfs20lgbfgf1wtj5cgr0000gp/T/tmp_qikhcwc/deploy/spec.json
+模板版本 2026-12-30.5 sha256 dae48846dcd5e0b2facfc5f92318a2f25c2892cb3bf6f02f4e4ac425fc5cb712 已准备 /var/folders/3t/cmwblgfs20lgbfgf1wtj5cgr0000gp/T/tmp_qikhcwc/update/update.json
 说明：以下对话确认、数据服务与文件均为脚本模拟，不代表实机验证通过。
 PASS ZIP 完整性
 PASS 模板一致
@@ -23,7 +23,7 @@ PASS 模拟部署替换真实格式 ID
 PASS 更新模式替换绑定 ID 且不生成创建 spec
 PASS 插件、MANIFEST 和模板版本一致
 PASS 品牌一致且不暴露个人作者或主动引流
-PASS 演示/生产页左上角 logo 使用托管头像图片而非「保」字方块
+PASS 演示/生产页左上角 logo 使用仓库头像图片（pages.dev 地址）而非「保」字方块
 PASS 首次使用AI说明和可选反馈仅首次不重复
 PASS 初始化待确认及确认后最终回复均具备明确的私有工作台入口模板
 PASS 已存在页面只读定位，链接缺失不重建或假报完成

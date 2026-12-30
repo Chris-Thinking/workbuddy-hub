@@ -348,7 +348,7 @@ with tempfile.TemporaryDirectory() as d:
           and "微信搜索关注" not in template.read_text()
           and "安爸" not in template.read_text()
           and json.loads((pkg/".codebuddy-plugin/plugin.json").read_text())["author"]["name"]=="安妈的小记录")
-    check("演示/生产页左上角 logo 使用托管头像图片而非「保」字方块",
+    check("演示/生产页左上角 logo 使用仓库头像图片（pages.dev 地址）而非「保」字方块",
           "el('div','logo','保')" not in template.read_text()
           and "el('div','logo')" in template.read_text()
           and '.logo{width:52px;height:52px;border-radius:14px;flex:0 0 auto;overflow:hidden;' in template.read_text()
@@ -466,7 +466,7 @@ with tempfile.TemporaryDirectory() as d:
         check("当前发行版本发布清单与仓库最新清单一致（不约束历史版本目录）", latest_path.read_bytes()==rel_path.read_bytes())
     cr_args=("2026-12-29.10","2.2.1",prep.SCHEMA,prep.FIELDS)
     check("检查工作台仅在候选HTML验证后可更新",cr.check(rel,*cr_args)["status"]=="NEEDS_TEMPLATE_VERIFICATION" and cr.check(rel,*cr_args,template.read_text())["status"]=="AVAILABLE")
-    check("相同版本不更新、更旧不降级",cr.check(rel,rel["template_version"],"2.2.1",prep.SCHEMA,prep.FIELDS)["status"]=="CURRENT" and cr.check(rel,"2026-12-30.5","2.2.1",prep.SCHEMA,prep.FIELDS)["status"]=="OLDER")
+    check("相同版本不更新、更旧不降级",cr.check(rel,rel["template_version"],"2.2.1",prep.SCHEMA,prep.FIELDS)["status"]=="CURRENT" and cr.check(rel,"2026-12-30.6","2.2.1",prep.SCHEMA,prep.FIELDS)["status"]=="OLDER")
     check("旧专家及不同契约拒绝更新",cr.check(rel,"2026-12-29.10","2.2.0",prep.SCHEMA,prep.FIELDS)["status"]=="EXPERT_UPGRADE_REQUIRED" and cr.check(dict(rel,schema="policy-display/v5"),*cr_args)["status"]=="SCHEMA_INCOMPATIBLE")
     try:cr.check(dict(rel,template_sha256="f"*64),*cr_args,template.read_text());tampered=False
     except ValueError:tampered=True
