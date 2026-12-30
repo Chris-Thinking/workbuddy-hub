@@ -3,6 +3,7 @@
 说明：对话确认、数据服务、文件均由本脚本模拟，结果为“脚本层 + 浏览器层”验证，
 不代表真实专家对话、OCR、权限或线上部署验证通过。
 """
+import base64
 import contextlib
 import hashlib
 import importlib.util
@@ -10,10 +11,15 @@ import io
 import json
 import os
 import re
+import secrets
 import shutil
+import socket
+import struct
 import subprocess
 import sys
 import tempfile
+import time
+import urllib.request
 import zipfile
 from datetime import date, timedelta
 from pathlib import Path
@@ -40,6 +46,134 @@ def check(name, condition):
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def _free_port():
+    s = socket.socket(); s.bind(("127.0.0.1", 0)); port = s.getsockname()[1]; s.close(); return port
+
+
+class _WS:
+    """最小 WebSocket 客户端，仅用于本机 Chrome DevTools 协议。"""
+    def __init__(self, url):
+        host, port, path = re.match(r"ws://([^/:]+):(\d+)(/.*)", url).groups()
+        self.sock = socket.create_connection((host, int(port)), timeout=15)
+        key = base64.b64encode(secrets.token_bytes(16)).decode()
+        self.sock.sendall((f"GET {path} HTTP/1.1\r\nHost: {host}:{port}\r\nUpgrade: websocket\r\n"
+                           f"Connection: Upgrade\r\nSec-WebSocket-Key: {key}\r\nSec-WebSocket-Version: 13\r\n\r\n").encode())
+        self.buf = b""
+        while b"\r\n\r\n" not in self.buf:
+            chunk = self.sock.recv(4096)
+            if not chunk: raise RuntimeError("WebSocket 握手失败")
+            self.buf += chunk
+        header, self.buf = self.buf.split(b"\r\n\r\n", 1)
+        if b" 101 " not in header.split(b"\r\n", 1)[0]:
+            raise RuntimeError("WebSocket 握手被拒绝")
+
+    def _read(self, n):
+        while len(self.buf) < n:
+            chunk = self.sock.recv(65536)
+            if not chunk: raise RuntimeError("WebSocket 连接被关闭")
+            self.buf += chunk
+        out, self.buf = self.buf[:n], self.buf[n:]
+        return out
+
+    def send(self, text):
+        data = text.encode("utf-8")
+        mask = secrets.token_bytes(4)
+        n = len(data)
+        if n < 126: head = b"\x81" + bytes([0x80 | n])
+        elif n < 65536: head = b"\x81" + bytes([0x80 | 126]) + struct.pack(">H", n)
+        else: head = b"\x81" + bytes([0x80 | 127]) + struct.pack(">Q", n)
+        self.sock.sendall(head + mask + bytes(b ^ mask[i % 4] for i, b in enumerate(data)))
+
+    def recv(self):
+        parts = []
+        while True:
+            b1, b2 = self._read(2)
+            n = b2 & 0x7F
+            if n == 126: n = struct.unpack(">H", self._read(2))[0]
+            elif n == 127: n = struct.unpack(">Q", self._read(8))[0]
+            payload = self._read(n)
+            op = b1 & 0x0F
+            if op == 0x9:
+                self.sock.sendall(b"\x8a\x80" + secrets.token_bytes(4)); continue
+            if op == 0x8: raise RuntimeError("WebSocket 已被服务端关闭")
+            if op in (0x0, 0x1):
+                parts.append(payload)
+                if b1 & 0x80: return b"".join(parts).decode("utf-8")
+
+    def close(self):
+        try: self.sock.close()
+        except OSError: pass
+
+
+class _CDP:
+    def __init__(self, ws_url):
+        self.ws = _WS(ws_url); self.n = 0
+
+    def call(self, method, **params):
+        self.n += 1; mid = self.n
+        self.ws.send(json.dumps({"id": mid, "method": method, "params": params}))
+        while True:
+            msg = json.loads(self.ws.recv())
+            if msg.get("id") == mid:
+                if "error" in msg: raise RuntimeError(f"{method}: {msg['error']}")
+                return msg.get("result", {})
+
+    def js(self, expr):
+        r = self.call("Runtime.evaluate", expression=expr, returnByValue=True, awaitPromise=True)
+        if "exceptionDetails" in r: raise RuntimeError(str(r["exceptionDetails"]))
+        return r.get("result", {}).get("value")
+
+
+def mobile_emulation(demo_uri, tmp_dir, width, height):
+    """CDP 设备仿真验证真实窄屏；Chrome CLI 的 --window-size 最小只有 500px，无法覆盖 360/390。"""
+    port = _free_port()
+    proc = subprocess.Popen([chrome, "--headless", "--no-sandbox", "--disable-gpu", "--use-angle=swiftshader",
+                             "--enable-unsafe-swiftshader", "--remote-debugging-port=" + str(port),
+                             "--user-data-dir=" + str(tmp_dir / ("cdp-" + str(width))), "--no-first-run",
+                             "--disable-background-networking", "about:blank"],
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    cdp = None
+    try:
+        for _ in range(80):
+            try:
+                urllib.request.urlopen(f"http://127.0.0.1:{port}/json/version", timeout=1).read(); break
+            except Exception:
+                time.sleep(0.25)
+        else:
+            raise RuntimeError("Chrome 调试端口未就绪")
+        req = urllib.request.Request(f"http://127.0.0.1:{port}/json/new?about:blank", method="PUT")
+        target = json.loads(urllib.request.urlopen(req, timeout=5).read().decode())
+        cdp = _CDP(target["webSocketDebuggerUrl"])
+        cdp.call("Page.enable"); cdp.call("Runtime.enable")
+        cdp.call("Emulation.setDeviceMetricsOverride", width=width, height=height, deviceScaleFactor=2, mobile=True)
+        cdp.call("Page.navigate", url=demo_uri)
+        for _ in range(100):
+            if cdp.js("document.readyState==='complete' && document.querySelectorAll('#list tbody tr').length>0"): break
+            time.sleep(0.1)
+        measure = """JSON.stringify((()=>{const vw=window.innerWidth,de=document.documentElement;
+            const cards=[...document.querySelectorAll('#list tbody tr')].slice(0,3).map(tr=>{
+              const b=[...tr.querySelectorAll('.card-actions button')].map(x=>x.getBoundingClientRect());
+              return {btns:b.length,inside:b.every(r=>r.width>0&&r.left>=0&&r.right<=vw+0.5)};});
+            const tabs=[...document.querySelectorAll('.tabs .tab')];
+            const cols=getComputedStyle(document.querySelector('.tabs')).gridTemplateColumns.split(' ').filter(Boolean).length;
+            return {vw,clientWidth:de.clientWidth,scrollWidth:de.scrollWidth,bodyScroll:document.body.scrollWidth,
+              tabs:tabs.length,tabVisible:tabs.every(t=>t.getBoundingClientRect().width>0),cols,
+              expand:!!document.querySelector('#list tbody tr .mobile-expand[aria-expanded="false"]'),cards,
+              plan:document.querySelectorAll('.month').length,
+              struct:document.body.innerText.includes('结构速读'),
+              dates:document.querySelectorAll('.date-table').length,
+              vis:tabs.map(t=>t.textContent)};})())"""
+        out = {"first": json.loads(cdp.js(measure))}
+        for key, label in (("plan", "缴费计划"), ("structure", "结构分析"), ("dates", "保单重要日期"), ("ledger", "保单清单")):
+            cdp.js("(()=>{const b=[...document.querySelectorAll('.tabs button')].find(x=>x.textContent===%s);b.click();return true})()" % json.dumps(label, ensure_ascii=False))
+            time.sleep(0.15)
+            out[key] = json.loads(cdp.js(measure))
+        return out
+    finally:
+        if cdp: cdp.ws.close()
+        proc.kill(); proc.wait(timeout=5)
 
 
 print("说明：以下对话确认、数据服务与文件均为脚本模拟，不代表实机验证通过。")
@@ -200,6 +334,11 @@ with tempfile.TemporaryDirectory() as d:
     vspec=importlib.util.spec_from_file_location("validate_import",skill/"scripts/validate_import.py")
     vi=importlib.util.module_from_spec(vspec);vspec.loader.exec_module(vi)
     check("导入、表头、模板三方契约一致", vi.FIELDS == fields == prep.FIELDS)
+    id_cases=["", "a", "a"*7, "a"*8, "0"*8, "-"+"a"*7, "a"*64, "a"*65, "mock_db_123456789012345678", "test_db_01", "test db 01", "表"*8]
+    check("数据库 ID 校验规则统一（prepare 与移除记录边界一致）",
+          prep.DATABASE_ID_RE == rr.DATABASE_ID_RE
+          and all(prep.valid_database_id(x) == rr.valid_database_id(x) for x in id_cases)
+          and [prep.valid_database_id(x) for x in ["a"*7, "a"*8, "-"+"a"*7, "a"*64, "a"*65]] == [False, True, False, True, False])
     import uuid
     def row(key, **kw):
         r={k:"" for k in fields}
@@ -240,26 +379,38 @@ with tempfile.TemporaryDirectory() as d:
     check("现有表损坏/重复时停止导入",broken)
     cand=tmp/"candidates.json"; ex=tmp/"existing.json"
     cand.write_text(json.dumps([good,dict(row("bad"),缴费期满日期="")],ensure_ascii=False));ex.write_text("[]")
-    suppressed=tmp/"suppressed.json"; suppressed.write_text(json.dumps(rr.init("test_db")))
-    r=subprocess.run([sys.executable,str(skill/"scripts/validate_import.py"),str(cand),"--existing",str(ex),"--suppressed",str(suppressed),"--database-id","test_db"],capture_output=True,text=True)
+    suppressed=tmp/"suppressed.json"; suppressed.write_text(json.dumps(rr.init("test_db_01")))
+    r=subprocess.run([sys.executable,str(skill/"scripts/validate_import.py"),str(cand),"--existing",str(ex),"--suppressed",str(suppressed),"--database-id","test_db_01"],capture_output=True,text=True)
     check("CLI混合批次只返回合格记录及拒绝原因",r.returncode==3 and json.loads(r.stdout)["acceptedCount"]==1 and json.loads(r.stdout)["rejectedCount"]==1)
     check("明确20年却明年期满拒绝",reject(dict(good,缴费期满日期="2021-01-31")))
     check("闰年和月末固定缴费期按原首期日",ok(dict(good,首次缴费日期="2020-02-29",缴费期间原文="1年",缴费期满日期="2021-02-28")) and reject(dict(good,首次缴费日期="2020-02-29",缴费期间原文="1年",缴费期满日期="2021-03-01")))
     check("一份缺字段但存在合同金额冲突时两份均拒",vi.validate([good,dict(same,合同每期总保费="200",缴费频率="")])["acceptedCount"]==0)
     check("与已经收录的合同事实冲突时报告纠错", "冲突" in vi.validate([dict(same,合同每期总保费="200")],[good])["rejected"][0]["reasons"][0])
-    reg=rr.change(rr.init("test_db"),"test_db",[good],"add")
-    check("移除摘要跨不同PDF阻止普通重新导入",vi.validate([same,row("unrelated")],suppressed=reg,database_id="test_db")["acceptedCount"]==1)
-    check("明确恢复只解除指定合同",rr.change(rr.change(reg,"test_db",[row("unrelated")],"add"),"test_db",[good],"restore")["suppressed"]==[rr.contract_hash(row("unrelated"))])
+    reg=rr.change(rr.init("test_db_01"),"test_db_01",[good],"add")
+    check("移除摘要跨不同PDF阻止普通重新导入",vi.validate([same,row("unrelated")],suppressed=reg,database_id="test_db_01")["acceptedCount"]==1)
+    check("明确恢复只解除指定合同",rr.change(rr.change(reg,"test_db_01",[row("unrelated")],"add"),"test_db_01",[good],"restore")["suppressed"]==[rr.contract_hash(row("unrelated"))])
     try:vi.validate([good],suppressed=reg,database_id="wrong_db");mismatch=False
     except ValueError:mismatch=True
     check("移除记录绑定不符即停止",mismatch)
-    try: rr.validate(dict(reg,suppressed=["bad"]),"test_db"); malformed=False
+    try: rr.validate(dict(reg,suppressed=["bad"]),"test_db_01"); malformed=False
     except ValueError: malformed=True
     check("移除记录损坏即停止",malformed)
-    rel=json.loads((base/"workbench-release.json").read_text())
+    rel_path=base/"workbench-release.json"
+    rel=json.loads(rel_path.read_text())
+    latest_path=base.parent/"my-policy-keeper-workbench-release.json"
+    template_version=re.search(r'<meta name="workbuddy-app-version" content="([^"]+)"',template.read_text()).group(1)
+    check("本版本发布清单与模板、地址、最低专家版本一致",
+          template_version==manifest["template"]["version"]==rel["template_version"]
+          and rel["schema"]==prep.SCHEMA and rel["fields"]==prep.FIELDS
+          and rel["minimum_expert_version"]==manifest["version"]
+          and rel["template_sha256"]==sha(template.read_bytes())
+          and rel["template_url"]==f"https://workbuddy-hub.pages.dev/experts/{base.name}/demo.html")
+    # 仅当本目录是仓库当前发行版本（根最新清单指向本目录）时，才要求与根最新清单一致；历史版本目录不参与比较。
+    if latest_path.exists() and f"/experts/{base.name}/" in json.loads(latest_path.read_text())["template_url"]:
+        check("当前发行版本发布清单与仓库最新清单一致（不约束历史版本目录）", latest_path.read_bytes()==rel_path.read_bytes())
     cr_args=("2026-12-29.10","2.2.1",prep.SCHEMA,prep.FIELDS)
     check("检查工作台仅在候选HTML验证后可更新",cr.check(rel,*cr_args)["status"]=="NEEDS_TEMPLATE_VERIFICATION" and cr.check(rel,*cr_args,template.read_text())["status"]=="AVAILABLE")
-    check("相同版本不更新、更旧不降级",cr.check(rel,rel["template_version"],"2.2.1",prep.SCHEMA,prep.FIELDS)["status"]=="CURRENT" and cr.check(rel,"2026-12-30.2","2.2.1",prep.SCHEMA,prep.FIELDS)["status"]=="OLDER")
+    check("相同版本不更新、更旧不降级",cr.check(rel,rel["template_version"],"2.2.1",prep.SCHEMA,prep.FIELDS)["status"]=="CURRENT" and cr.check(rel,"2026-12-30.3","2.2.1",prep.SCHEMA,prep.FIELDS)["status"]=="OLDER")
     check("旧专家及不同契约拒绝更新",cr.check(rel,"2026-12-29.10","2.2.0",prep.SCHEMA,prep.FIELDS)["status"]=="EXPERT_UPGRADE_REQUIRED" and cr.check(dict(rel,schema="policy-display/v5"),*cr_args)["status"]=="SCHEMA_INCOMPATIBLE")
     try:cr.check(dict(rel,template_sha256="f"*64),*cr_args,template.read_text());tampered=False
     except ValueError:tampered=True
@@ -350,6 +501,42 @@ with tempfile.TemporaryDirectory() as d:
         click('清空筛选');window.dispatchEvent(new Event('beforeprint'));verify(document.querySelectorAll('#print tbody tr').length===11)
     """)
     browser("旧客户端提示升级",page,[],"verify(body().includes('客户端版本过旧'))","legacy")
+    single_mixed=[row("s1",缴费方式="趸交",缴费频率="",缴费期间原文="趸交",缴费期满日期="",合同每期总保费="5000",币种="CNY"),
+                  row("s2",缴费方式="趸交",缴费频率="",缴费期间原文="趸交",缴费期满日期="",合同每期总保费="300",币种="USD"),
+                  row("s3",合同每期总保费="1200",缴费频率="年缴",币种="CNY")]
+    assert vi.validate(single_mixed)["ok"]
+    browser("结构分析：一次性缴费保单按币种分别统计",page,single_mixed,"""
+        click('结构分析');
+        const t=document.body.innerText;
+        verify(t.includes('一次性缴费（趸交）保单'),'single card');
+        verify(t.includes('CNY：1 张，一次性缴费合同金额 CNY 5,000.00'),'CNY single');
+        verify(t.includes('USD：1 张，一次性缴费合同金额 USD 300.00'),'USD single');
+        verify(!t.includes('另有一次性缴费'),'no merged note');
+        verify(document.querySelectorAll('.struct').length===1&&t.includes('结构速读'),'periodic card');
+    """)
+    single_only=[row("s4",缴费方式="趸交",缴费频率="",缴费期间原文="趸交",缴费期满日期="",合同每期总保费="5000",币种="CNY"),
+                 row("s5",缴费方式="趸交",缴费频率="",缴费期间原文="趸交",缴费期满日期="",合同每期总保费="300",币种="USD")]
+    assert vi.validate(single_only)["ok"]
+    browser("结构分析：只有趸交保单时按币种显示且不出现空态",page,single_only,"""
+        click('结构分析');
+        const t=document.body.innerText;
+        verify(t.includes('一次性缴费（趸交）保单'),'single card');
+        verify(t.includes('CNY：1 张，一次性缴费合同金额 CNY 5,000.00')&&t.includes('USD：1 张，一次性缴费合同金额 USD 300.00'),'both currencies');
+        verify(!t.includes('当前筛选下没有可统计的保费'),'not empty state');
+        verify(document.querySelectorAll('.struct').length===0,'no periodic struct');
+    """)
+    for w,h,expect_cols in ((360,780,2),(390,844,4)):
+        m=mobile_emulation(demo_path.as_uri(),tmp,w,h)
+        f=m["first"]
+        check(f"窄屏 {w}px 设备仿真：宽度生效、无页面级横向溢出、四页签可见",
+              f["vw"]==w and f["clientWidth"]==w and f["scrollWidth"]<=w and f["bodyScroll"]<=w
+              and f["tabs"]==4 and f["tabVisible"] and f["vis"]==["保单清单","缴费计划","结构分析","保单重要日期"])
+        check(f"窄屏 {w}px 设备仿真：手机卡片操作按钮在视口内、页签为 {expect_cols} 列网格",
+              f["expand"] and any(c["btns"]>0 for c in f["cards"])
+              and all(c["btns"]>=2 and c["inside"] for c in f["cards"] if c["btns"]>0) and f["cols"]==expect_cols)
+        check(f"窄屏 {w}px 设备仿真：四页签切换后无横向溢出且内容正常",
+              all(m[k]["vw"]==w and m[k]["scrollWidth"]<=w and m[k]["bodyScroll"]<=w for k in ("plan","structure","dates","ledger"))
+              and m["plan"]["plan"]>0 and m["structure"]["struct"] and m["dates"]["dates"]>0 and m["ledger"]["expand"])
     # 使用真实 SDK 字段验证与模拟数据库传输；不连接外部服务。
     check("SDK批量写入字段格式",all(validate_properties({k:{"text":v} for k,v in rec.items()}) for rec in fixture))
     import batch_add_database_records as add

@@ -10,7 +10,12 @@ import sys
 FIELDS = ['记录 ID', '保单号', '保险公司', '产品名称', '主险类型', '投保人', '主险被保人', '家庭称呼', '生效日期', '保障期间原文', '保障截止日期', '缴费方式', '缴费频率', '首次缴费日期', '缴费期间原文', '缴费期满日期', '合同每期总保费', '币种', '金额名称', '金额数值', '保障摘要', '文件标识', '原件名称', '页码或位置', '来源', '备注']
 SCHEMA = "policy-display/v4"
 VERSION_RE = r"20\d\d-\d\d-\d\d\.\d+"
+# 与 removal_registry.py 的 DATABASE_ID_RE 及 valid_database_id 保持一致（8–64 位，字母或数字开头）。
 DATABASE_ID_RE = r"[A-Za-z0-9][A-Za-z0-9_-]{7,63}"
+
+
+def valid_database_id(value):
+    return isinstance(value, str) and bool(re.fullmatch(DATABASE_ID_RE, value))
 # 模板只允许只读展示：出现下列任一写法即视为被篡改或来源不明。
 DANGEROUS = (
     (r"<script\b[^>]*\bsrc\s*=", "外部脚本"),
@@ -80,7 +85,7 @@ def prepare(template, target, parent_id, space_id, database_id=None, expected_sh
                   'background-image:linear-gradient(120deg,#f8e1d4,#b8cebb);', html)
     if database_id is not None:
         # 更新已有页面：绑定已核对的真实数据表 ID，替换必须恰好命中两处（属性 + 常量）。
-        if not re.fullmatch(DATABASE_ID_RE, database_id):
+        if not valid_database_id(database_id):
             raise ValueError("数据表 ID 无效")
         html, replaced = re.subn(r"\bdb:policies\b", database_id, html)
         if replaced != 2 or "db:policies" in html:

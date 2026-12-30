@@ -7,6 +7,12 @@ from pathlib import Path
 
 SCHEMA = "policy-removal/v1"
 IDENTITY = ("保险公司", "保单号", "生效日期")
+# 与 prepare.py 的 DATABASE_ID_RE 及 valid_database_id 保持一致（8–64 位，字母或数字开头）。
+DATABASE_ID_RE = r"[A-Za-z0-9][A-Za-z0-9_-]{7,63}"
+
+
+def valid_database_id(value):
+    return isinstance(value, str) and bool(re.fullmatch(DATABASE_ID_RE, value))
 
 def contract_hash(row):
     if not isinstance(row, dict) or any(not isinstance(row.get(k),str) or not row[k].strip() for k in IDENTITY):
@@ -15,7 +21,7 @@ def contract_hash(row):
     return hashlib.sha256(data).hexdigest()
 
 def init(database_id):
-    if not isinstance(database_id,str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,128}",database_id):
+    if not valid_database_id(database_id):
         raise ValueError("实际表 ID 无效")
     return {"schema":SCHEMA,"database_id":database_id,"suppressed":[]}
 

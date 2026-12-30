@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="workbuddy-app-version" content="2026-12-30.1">
+<meta name="workbuddy-app-version" content="2026-12-30.2">
 <title>家庭保单管理工作台 · 演示</title>
 <style>
 
@@ -301,11 +301,11 @@ summary{cursor:pointer;color:var(--leaf);font-weight:600}
 <main class="wrap" data-sp-bindable="database" data-sp-database-id="db:policies">
 <div id="app" aria-live="polite">正在读取保单清单…</div>
 <div class="hint update-notice" style="text-align:center;padding:12px 8px 20px">
-  <details><summary>工作台版本 2026-12-30.1 · 检查更新</summary><p>需要更新？在家庭保险大管家对话中说「检查工作台更新」。若有兼容新版，再说「更新工作台」。本页面不自动联网、不修改保单或原件。</p></details>
+  <details><summary>工作台版本 2026-12-30.2 · 检查更新</summary><p>需要更新？在家庭保险大管家对话中说「检查工作台更新」。若有兼容新版，再说「更新工作台」。本页面不自动联网、不修改保单或原件。</p></details>
 </div>
 </main>
 <section id="print"></section>
-<script type="application/json" id="mock-contract">{"version":"2026-12-30.1","schema":"policy-display/v4","fields":["记录 ID","保单号","保险公司","产品名称","主险类型","投保人","主险被保人","家庭称呼","生效日期","保障期间原文","保障截止日期","缴费方式","缴费频率","首次缴费日期","缴费期间原文","缴费期满日期","合同每期总保费","币种","金额名称","金额数值","保障摘要","文件标识","原件名称","页码或位置","来源","备注"],"views":["保单清单","缴费计划","结构分析","保单重要日期"],"source":"WorkBuddy CSV","mode":"read-only"}</script>
+<script type="application/json" id="mock-contract">{"version":"2026-12-30.2","schema":"policy-display/v4","fields":["记录 ID","保单号","保险公司","产品名称","主险类型","投保人","主险被保人","家庭称呼","生效日期","保障期间原文","保障截止日期","缴费方式","缴费频率","首次缴费日期","缴费期间原文","缴费期满日期","合同每期总保费","币种","金额名称","金额数值","保障摘要","文件标识","原件名称","页码或位置","来源","备注"],"views":["保单清单","缴费计划","结构分析","保单重要日期"],"source":"WorkBuddy CSV","mode":"read-only"}</script>
 <script type="application/json" id="demo-policy-pdf">"JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvU1RTb25nLUxpZ2h0IC9EZXNjZW5kYW50Rm9udHMgWyA8PAovQmFzZUZvbnQgL1NUU29uZy1MaWdodCAvQ0lEU3lzdGVtSW5mbyA8PAovT3JkZXJpbmcgKEdCMSkgL1JlZ2lzdHJ5IChBZG9iZSkgL1N1cHBsZW1lbnQgMAo+PiAvRFcgMTAwMCAvRm9udERlc2NyaXB0b3IgPDwKL0FzY2VudCA3NTIgL0NhcEhlaWdodCA3MzcgL0Rlc2NlbnQgLTI3MSAvRmxhZ3MgNiAvRm9udEJCb3ggWyAtMjUgLTI1NCAxMDAwIDg4MCBdIC9Gb250TmFtZSAvU1RTb25nU3RkLUxpZ2h0IAogIC9JdGFsaWNBbmdsZSAwIC9MZWFkaW5nIDE0OCAvTWF4V2lkdGggMTAwMCAvTWlzc2luZ1dpZHRoIDUwMCAvU3RlbUggOTEgL1N0ZW1WIDU4IAogIC9UeXBlIC9Gb250RGVzY3JpcHRvciAvWEhlaWdodCA1NTMKPj4gL1N1YnR5cGUgL0NJREZvbnRUeXBlMCAvVHlwZSAvRm9udCAKICAvVyBbIDEgWyAyMDcgMjcwIDM0MiA0NjcgNDYyIDc5NyA3MTAgMjM5IDM3NCBdIDEwIFsgMzc0IDQyMyA2MDUgMjM4IDM3NSAyMzggMzM0IDQ2MiBdIDE4IDI2IDQ2MiAyNyAyOCAyMzggCiAgMjkgMzEgNjA1IDMyIFsgMzQ0IDc0OCA2ODQgNTYwIDY5NSA3MzkgNTYzIDUxMSA3MjkgNzkzIAogIDMxOCAzMTIgNjY2IDUyNiA4OTYgNzU4IDc3MiA1NDQgNzcyIDYyOCAKICA0NjUgNjA3IDc1MyA3MTEgOTcyIDY0NyA2MjAgNjA3IDM3NCAzMzMgCiAgMzc0IDYwNiA1MDAgMjM5IDQxNyA1MDMgNDI3IDUyOSA0MTUgMjY0IAogIDQ0NCA1MTggMjQxIDIzMCA0OTUgMjI4IDc5MyA1MjcgNTI0IF0gODEgWyA1MjQgNTA0IDMzOCAzMzYgMjc3IDUxNyA0NTAgNjUyIDQ2NiA0NTIgCiAgNDA3IDM3MCAyNTggMzcwIDYwNSBdIF0KPj4gXSAvRW5jb2RpbmcgL1VuaUdCLVVDUzItSCAvTmFtZSAvRjIgL1N1YnR5cGUgL1R5cGUwIC9UeXBlIC9Gb250Cj4+CmVuZG9iago0IDAgb2JqCjw8Ci9Db250ZW50cyA4IDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1LjI3NTYgODQxLjg4OTggXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChcMzc2XDM3N1tcMjY2XlwyNTVPXDMzNVNVXVwzNDVPXFxTXDM2MCkgL0NyZWF0aW9uRGF0ZSAoRDoyMDI2MTIyMjExMTAzMyswOCcwMCcpIC9DcmVhdG9yIChcKHVuc3BlY2lmaWVkXCkpIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDI2MTIyMjExMTAzMyswOCcwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9TdWJqZWN0IChcKHVuc3BlY2lmaWVkXCkpIC9UaXRsZSAoXDM3NlwzNzd1NVtQT1wzMzVcMjI2aVNVXDM3N1wwMTBvXDAyNHk6aDdnLFwzNzdcMDExKSAvVHJhcHBlZCAvRmFsc2UKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0NvdW50IDEgL0tpZHMgWyA0IDAgUiBdIC9UeXBlIC9QYWdlcwo+PgplbmRvYmoKOCAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAxNjA5Cj4+CnN0cmVhbQpHYXUwRGhmJTctJjpYQFw2IXQ1cFJSWkUvcGQ8Mi4yZnBSKWVaTkVYK2MpM2ckKFBPQ1AmPUVuKz1QVU9JPFVvRDhQVVBjPTtXN3M6RkdacklDcVkpIz0/aUxJIV47ZWA2WXU9by4oKUMsLzRcXicucmM+YDRMRWhjTnBOdSU0I1VEVTJYLVxMOlshdVc9cm9EVkVsSiIrblw1KTJSVVxhXT86ZUckLE1ROHEkaWBnNjpqKS8vL3FdWGEiKTYvRUVYS1I2N01mYEkuPEVBNURmOlEsRlFzSjNBYGQ0VUc0Zm44Z0hrbUFkT1xLLiwkY2FVTURRT3MnMlkxWylETCQ2N1ZxWUU5L11aKEsqbEE5cWVaW19QQkcyVk0uQCwnTTwuVVBjQSU8ZCpYWDdwRVotTDY6bFNwJE1kTGhGTj0kLnAicV04NDw5WSpgSms5aGJLVzQwJkZTcUAqYysxUyJGQWM0MzE2U25KZW0nK1MlbCVwXWQsdENOMW07cjtRNikiPkMnKCppbShya0xZZGVjZ2IkTGFYLSolLFE2XmYxbmwqXUZbLHNfWm49WlUoWyprZFMsY0dEJWFGMi1kR2VnX1QsJFhfRlY7LzIuSTwmaVFcQlhBZDo2UWZJYVQ2cTFKTWYjNVEuJSdWXGRvcWByPTpUWzF1IjEqKWg7MjJXRkwrLz85SC41XGsmb0k2NjZMO1pOVj9NYENuWkcuIkYlUkxeYFNtJT9VWm8sVmg+Wz51JSgkMzxwcVpAXmtsakoxJHFUUzhdK04tXTZ1L0RXaGtgQT9iNGBrWFd0U1dtIU4zVCs+b2krX0krZChETDtkaGtNLlkhZmUoQC5FWy8vXFUiJ0dnNFVTWGtiWHQjTE5CQC9PQ0JML2M9bDRbKT4mMl8xUCQiIlFSN2ZbLUtRbEJacDlhNGFlQSg+Mys/R0hwMnUhTDBrK1c9RCU8VD8oUixkY3A6cTdjNFtiMGZRKlJGajdxLjRVal9kRTVERjFxZjA5dDJZXUZAUnI9dSojPjBnOlZQa1lcVUpwaCozVG1aTWNtJ2lBQUVSXGNQXDtSK1lyYT5PbURFLl8rVVhCXSVdRjFOWDxdOUBociM9SDJgIyVGRnJQSFElVyEkLDREZ3RUJlFvJSFWNW01OVEyQ1RraWhWO2wvJilyU18paGBSKnRrYFFvaFcrXzFaVDtiKTRNajk+Yj5HMid1OVlBVitRajZGM1o5VzdoMDpWYmswYmEicylrR2pXaVIiPFpaMUBLPDskRVBrPnREazhhXVMmM0kuNEtUMmwoaWwib1dXPEBATkhNLFNKXDpTSjw4ak9oSVlzWVlCKVlHTi1UMk83aFRyazNbcDFWPC5dZERkNFkmQyYpJ0M6Sz5vPEB1cDNEMiEoXmpdU0hLV3JdY0MqWEsiZGVnLj1ZMlY7aCFSJlFzR2RBWC9hXlllb0QtUiFWaCdkQ2gsOSYlM1BEKStZWHE7MztccFcmbElBSypsRWI3Ok5CTi84X0ZpJSckWjpLPmpMaCo+Zz0zUTB1RnEwclMlViMpYmJuXS5kYXQsTzsjRClBJycoXykyY3QjRCRSaEApa0k+Yl1nMkBgXi4yYTM+ay1wbE02aD88VTciTW06K2pvKlpeLSs8VWh0SDxubTM/bWRZOGJIX0loLilKJmsmWCs6Pl4zdSNjSUtpUXFcWFFvQjdxMEwwITZJQlo7aklpTkFZKTtjMF8zPiEyNk9BIk9XMiI3TSFDalI+Pms0cGxUTWBAcz8jZlkxSDBtYTI9dWciTj9ZRWFFST1CcCJgLFokQVgiO0NYS1tbbkQ0Z25XVWpRLixGPXFSKj5SNUpkRUk6SEJbNStlSXFXLHIqNzRYRUMkbyFkLUJdVGo0QzxVLzB1WUIuS2hLI18sRWw4TEknaD9ebC9ZIzVjaSdPKTk7SHVbdWJTZlY0LyNAbU4kM2VOQyFAPjJJIls0UCd0PzJqRidobVkxdFMkPT5QMHEuQDdnNC8zcjA+Wi9XRW5EVSNuUXNbRHBNWWosKGNMK2hMPXNGRk83blVUbUVqSlo5OzhJQ19xS3UvM1QvQjpMUUQzJjhZV2pBcUYvPk5qMyFvR28iVVVaUVtOJnFFaFhUK15KOWFlIilQaSlWI34+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgOQowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDEwMiAwMDAwMCBuIAowMDAwMDAwMjA5IDAwMDAwIG4gCjAwMDAwMDExNDIgMDAwMDAgbiAKMDAwMDAwMTM0NSAwMDAwMCBuIAowMDAwMDAxNDEzIDAwMDAwIG4gCjAwMDAwMDE3NTYgMDAwMDAgbiAKMDAwMDAwMTgxNSAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzw1YjBhYTAxYWVkOTc4MjBlOWRjMDFmMmMyYmMzN2Y3Nj48NWIwYWEwMWFlZDk3ODIwZTlkYzAxZjJjMmJjMzdmNzY+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDYgMCBSCi9Sb290IDUgMCBSCi9TaXplIDkKPj4Kc3RhcnR4cmVmCjM1MTUKJSVFT0YK"</script>
 <script type="application/json" id="seed">[
 {"记录 ID":"demo1","保单号":"HA20210308001","保险公司":"弘安人寿","产品名称":"弘安康盈终身重大疾病保险","主险类型":"重疾险","投保人":"林晓薇","主险被保人":"陈明远","家庭称呼":"本人","生效日期":"2021-12-27","保障期间原文":"终身","保障截止日期":"","缴费方式":"期交","缴费频率":"年缴","首次缴费日期":"2021-12-27","缴费期间原文":"5年","缴费期满日期":"2026-12-27","合同每期总保费":"8360","币种":"CNY","金额名称":"基本保险金额（万元）","金额数值":"50","保障摘要":"","文件标识":"","原件名称":"","页码或位置":"","来源":"示例","备注":""},
@@ -493,12 +493,11 @@ function bucketTotals(bucket){
   return map
 }
 function annualData(list,day){
-  const cells = new Map(), members = [], types = [], typeCounts = new Map(), memberCounts = new Map()
-  let single = 0
+  const cells = new Map(), members = [], types = [], typeCounts = new Map(), memberCounts = new Map(), single = new Map()
   for (const p of list) {
     const info = premiumInfo(p)
     const active = coverageState(p,day)==='active'
-    if (info && info.once && active) single++
+    if (info && info.once && active) addCount(single,info.currency)
     if (!info || info.once || !inPayWindow(p,day)) continue
     const annual = info.fee*info.perYear
     const type = p.主险类型 || '未填写'
@@ -653,8 +652,14 @@ function structureView(list){
     cards.push(el('div','card',el('div','body readout',
       el('div','lead','结构速读'),
       '每年保费 '+cur+' '+money(total)+'，'+top.label+'占比最高（'+(top.value/total*100).toFixed(1)+'%，'+cur+' '+money(top.value)+'）。全险种分布：'+byType.map(x=>x.label+' '+(x.value/total*100).toFixed(1)+'%').join(' | ')+'。',
-      el('div','foot','提示：占比高不等于配置错，仅为合同保费分布，不代表保障是否充足。'+(ci===0&&data.single>0?' 另有一次性缴费 '+data.single+' 张（一次性缴费），不计入每年保费预算。':'')))))
+      el('div','foot','提示：占比高不等于配置错，仅为合同保费分布，不代表保障是否充足。'))))
   })
+  const singleAmount = summarize(list, today()).single
+  const singleRows = Array.from(data.single,([cur,count])=>({cur,count,amount:singleAmount.get(cur)||0}))
+    .sort((a,b)=>(a.cur==='CNY'?0:1)-(b.cur==='CNY'?0:1)||a.cur.localeCompare(b.cur))
+  if (singleRows.length) cards.push(el('div','card',
+    el('div','chead',el('h2','','一次性缴费（趸交）保单'),el('span','hint','按币种分别统计 · 不计入每年保费预算')),
+    el('div','body readout',...singleRows.map(x=>el('p','',x.cur+'：'+x.count+' 张，一次性缴费合同金额 '+x.cur+' '+money(x.amount))))))
   return cards.length?cards:[el('div','card',el('div','empty',el('b','','当前筛选下没有可统计的保费'),'换个成员或险种试试（当前：'+scopeText()+'）'))]
 }
 function showDetail(p) {

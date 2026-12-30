@@ -1,6 +1,6 @@
 # 移除记录（不属于保单清单，也不是待处理队列）
 
-仅使用工作台数据目录下一个由管家创建的私有 drive JSON「保单移除记录.json」，格式 policy-removal/v1，绑定实际 database_id；存储合同身份 SHA-256 摘要，不保存保单内容、姓名、原件链接或文件。唯一主清单仍为26列。任何改动仅限该管家自建内部文件，原件永远只读。同名、类型、位置、所有者、绑定ID有歧义即停止。
+仅使用工作台数据目录下一个由管家创建的私有 drive JSON「保单移除记录.json」，格式 policy-removal/v1，绑定实际 database_id；存储合同身份 SHA-256 摘要，不保存保单内容、姓名、原件链接或文件。唯一主清单仍为26列。任何改动仅限该管家自建内部文件，原件永远只读。同名、类型、位置、所有者、绑定ID有歧义即停止。database_id 规则与 `prepare.py` 一致：8–64 位，字母或数字开头，仅含字母、数字、下划线、连字符；初始化、读写与导入校验使用同一规则，不符合即停止。
 
 - 初始化：只在确认属于全新空表时用 scripts/removal_registry.py init --database-id 实际ID 生成空 JSON（stdout），保存为本次独立临时文件，使用内置 library/drive/upload_drive_file.py <localpath> --file-name 保单移除记录.json --space-id 实际个人空间 --parent-id 实际工作台数据目录。仅创建缺失文件，不覆盖。重读确认绑定、格式、内容、权限。若现有旧26列且从未使用本机制，必须先经用户确认首次建立空记录或依据其明确指定的已移除合同补登记；历史无法自动追溯，不承诺恢复旧移除历史。遗失/无法读取已有文件则暂停所有写入，不重新建空。
 - 普通导入/纠错：先由真实 library node-info/drive/get_download_link.py 读取绑定专用文件，下载至本次临时目录并校验；调用 validate_import.py 的 --suppressed 和 --database-id 参数。匹配被移除合同摘要时跳过并报告，不能从其他PDF自动导入。查询和刷新不修改文件。核对记录 JSON 和全部当前清单出现变动时停止旧批次，按最新结果验证。
