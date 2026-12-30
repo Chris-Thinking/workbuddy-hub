@@ -10,7 +10,7 @@
   "files": {
     ".codebuddy-plugin/plugin.json": "38b7ef8d5dbdd6f3a8dda77cdf84ddcfefd4012a34fe24d6b7afd7c66a197e64",
     "README.md": "f0e0266de1a8b066ed04375095b886bd2f9b807ef38c26788a8647531fb0af9e",
-    "agents/my-policy-keeper.md": "e021fde7f9a3b190cc2a9b1172f211865a2fb90178407af24c8feb9b43102eb2",
+    "agents/my-policy-keeper.md": "79e0d65e3b87ffda15cccc24f7610ae94df3aab1acc4cc5e865b1dd89e148aee",
     "avatars/expert.png": "d99cfd1e748835589a43fe39fd5bbefe0385fe3d47d2064f1f8fe596c050ae7a",
     "skills/policy-keeper/SKILL.md": "859c75e306b8b7e0617c4e08dd8eb327b4498f68464a5e26c63bbd519095805d",
     "skills/policy-keeper/assets/demo-index.html": "a631a69e75a6d8060644ee3b0f3c93902f9fc9209092d7575d2aa549838d7406",
@@ -21,12 +21,12 @@
     "skills/policy-keeper/references/ledger-schema.md": "f1bbfb6b27725856e088aba0bcef5ca65d4e7ae2c86e1f1f50e35d32daa6ea21",
     "skills/policy-keeper/references/onboarding.md": "ebe355073817bb3d095f427141912bf7ddee0cccce7eaa52d2dddae50f0e32f0",
     "skills/policy-keeper/references/printable-pdf.md": "3917202b258fe146daf7b21d1398bce5aeb8565dcd38ae6587cbeaedb0df6b6d",
-    "skills/policy-keeper/references/records.md": "e009de8678edf0030094e1156b419b668ab2503b1728868b5363a7b483935ee2",
+    "skills/policy-keeper/references/records.md": "3a45ffa9b748460f157958b7301b74d4d01e7b291b08adcb9a41c27a75eb7f06",
     "skills/policy-keeper/references/removals.md": "638f9c69449d2fcaabcbd68189f0bcde97d41e7e203a205d3a29a1f0d3c372e1",
-    "skills/policy-keeper/references/reply-templates.md": "d176b4b59b128b31615aca3644208fcf6e0bf4801ae22223cc8671c2f465182f",
+    "skills/policy-keeper/references/reply-templates.md": "58f2dc2df62f9d6634f31a110e9ddd86709fd2460468a3f385d24af95eef575d",
     "skills/policy-keeper/scripts/check_release.py": "6ed0fe03d02dfd4791aecbd4a5e83d510d34f928271eb70d0b33a7b3f6c4b797",
     "skills/policy-keeper/scripts/prepare.py": "0256a3d464bbd9d9e3aff20178738f311db45aa1f965af09b088bdafe614f6cb",
     "skills/policy-keeper/scripts/removal_registry.py": "b0ffe3c769afb51f3047320cd21a40d77c25e4b494ee14940e409d9161f90dff",
-    "skills/policy-keeper/scripts/validate_import.py": "74dccc33b25384d15926a5c96e646edbacf457ede64efa1f78fb62dfb082448f"
+    "skills/policy-keeper/scripts/validate_import.py": "bee6797ec4fb1249d8823f81d88adc1077337a62581fb7a761345131e5be71df"
   }
 }

@@ -8,7 +8,7 @@
 
 候选记录与现有清单均为 JSON 数组，元素为「字段名: 文本」对象。
 标准输出为 JSON 结果：{"ok", "accepted", "rejected", "acceptedCount", "rejectedCount"}。
-退出码：0 全部通过；3 存在未通过记录（结果见标准输出）；1 参数或文件无法读取。
+退出码：0 全部通过；3 存在未通过记录（结果见标准输出）；1 候选、现有或移除记录文件无法读取或结构错误；2 命令行参数错误（argparse，标准输出为空）。任何非 0 状态都不得视为通过。
 """
 import argparse
 import calendar
