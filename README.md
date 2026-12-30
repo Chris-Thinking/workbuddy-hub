@@ -15,6 +15,7 @@ WorkBuddy 个人资源库：集中存放我自建的专家、技能、应用与�
 
 | 分类 | 项目 | 入口 | 演示 |
 |---|---|---|---|
+| `experts/` | 家庭保险大管家 · 2.3.0 正式发布候选（安妈的小记录 · 26 列，品牌与反馈文案） | [experts/my-policy-keeper-v2.3.0/](./experts/my-policy-keeper-v2.3.0/) | [demo.html](./experts/my-policy-keeper-v2.3.0/demo.html) |
 | `experts/` | 家庭保险大管家 · 2.2.1 预览版（26 列 · 合格保单直接导入 · 移除摘要 · 工作台兼容更新 · 手机适配） | [experts/my-policy-keeper-v2.2.1/](./experts/my-policy-keeper-v2.2.1/) | [demo.html](./experts/my-policy-keeper-v2.2.1/demo.html) |
 | `experts/` | 家庭保险大管家 · 2.2.0 预览版（保留为上一预览：26 列 · PDF 严格导入 · 手机适配） | [experts/my-policy-keeper-v2.2.0/](./experts/my-policy-keeper-v2.2.0/) | [demo.html](./experts/my-policy-keeper-v2.2.0/demo.html) |
 | `experts/` | 家庭保单管理工作台（家庭保险大管家）v1.4.3 | [experts/my-policy-keeper/](./experts/my-policy-keeper/) | [demo.html](./experts/my-policy-keeper/demo.html) |
