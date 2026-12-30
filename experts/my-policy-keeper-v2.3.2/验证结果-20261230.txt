@@ -1,0 +1,94 @@
+模板版本 2026-12-30.3 sha256 fe6564b078c2e76c9318fd972a55d3ce4b52670be4b78feeb1ad5a86b4613cf3 已准备 /var/folders/3t/cmwblgfs20lgbfgf1wtj5cgr0000gp/T/tmpaglhx6tr/deploy/spec.json
+模板版本 2026-12-30.3 sha256 fe6564b078c2e76c9318fd972a55d3ce4b52670be4b78feeb1ad5a86b4613cf3 已准备 /var/folders/3t/cmwblgfs20lgbfgf1wtj5cgr0000gp/T/tmpaglhx6tr/update/update.json
+说明：以下对话确认、数据服务与文件均为脚本模拟，不代表实机验证通过。
+PASS ZIP 完整性
+PASS 模板一致
+PASS MANIFEST 与包内文件一致
+PASS 已选头像完整且为512×512 PNG
+PASS ZIP 条目与 MANIFEST 一致
+PASS 版本比较按数字（.10 > .9，相同不算更新）
+PASS 空表 26 列且无「标记」列
+PASS 正式模板无示例
+PASS 演示PDF合法且正式模板完全移除样本
+PASS 拒绝旧契约
+PASS 拒绝非只读契约
+PASS 拒绝外部脚本注入
+PASS 拒绝网络请求注入
+PASS 拒绝哈希不符
+PASS 拒绝缺少定位参数
+PASS 拒绝已存在的目标目录
+KS_WORKBENCH_DRYRUN_OK {"mode":"data_page","entities":["policies"],"data_tables":[],"entry_html":"index.html","warnings":["quality index.html PQ110 script#2: 内联脚本含 ES6+ 语法（let/const、箭头函数(=>)、async/await、展开运算符(...)），老 webview 可能不兼容；如需最大兼容请改用 var/function（不阻塞上传）","quality index.html PQ107 _state: 关联 database 但 query/addRecord 的错误处理未见用户可见提示（仅 console），失败时用户无感知，建议加错误态提示","quality index.html PQ204 _mobile: 2 处 width/min-width 写死超过 480px（最大 1190px），窄屏可能横向溢出；建议改 max-width + 百分比 / min() / clamp()"],"quality_acked":[]}
+PASS 内置正式创建回执和用户回复均提供同一真实格式页面URL
+PASS 模拟部署替换真实格式 ID
+PASS 更新模式替换绑定 ID 且不生成创建 spec
+PASS 插件、MANIFEST 和模板版本一致
+PASS 品牌一致且不暴露个人作者或主动引流
+PASS 首次使用AI说明和可选反馈仅首次不重复
+PASS 初始化待确认及确认后最终回复均具备明确的私有工作台入口模板
+PASS 已存在页面只读定位，链接缺失不重建或假报完成
+PASS 创建交付直接依据官方回执而非猜测或静态演示
+PASS 导入、表头、模板三方契约一致
+PASS 数据库 ID 校验规则统一（prepare 与移除记录边界一致）
+PASS 完整且原件来源正确通过（字段校验，不等于真实PDF核验）
+PASS 字段缺失即拒绝，即便该字段允许留空
+PASS 拒绝非文本值、非UUID和额外标记
+PASS 非PDF、错误链接、手工来源拒绝
+PASS 空称呼允许，合同事实不允许空
+PASS 同合同多人不重复、称呼与人数一致
+PASS 未提供期满日期的普通期交拒绝
+PASS 终身缴费需明确且保障终身
+PASS 趸交的正常不适用字段允许空
+PASS 拒绝非法日期、终身带截止及期满倒置
+PASS 金额边界与格式校验
+PASS 同公司同号同期仅登记一次
+PASS 同合同相互矛盾候选均拒绝
+PASS 不同公司同号不是重复
+PASS 已登记合同及大小写UUID不重复
+PASS 同PDF不同合同明确页码允许
+PASS 同PDF没有区分位置或位置相同不写入
+PASS 现有表损坏/重复时停止导入
+PASS CLI混合批次只返回合格记录及拒绝原因
+PASS 明确20年却明年期满拒绝
+PASS 闰年和月末固定缴费期按原首期日
+PASS 一份缺字段但存在合同金额冲突时两份均拒
+PASS 与已经收录的合同事实冲突时报告纠错
+PASS 移除摘要跨不同PDF阻止普通重新导入
+PASS 明确恢复只解除指定合同
+PASS 移除记录绑定不符即停止
+PASS 移除记录损坏即停止
+PASS 本版本发布清单与模板、地址、最低专家版本一致
+PASS 当前发行版本发布清单与仓库最新清单一致（不约束历史版本目录）
+PASS 检查工作台仅在候选HTML验证后可更新
+PASS 相同版本不更新、更旧不降级
+PASS 旧专家及不同契约拒绝更新
+PASS 拒绝篡改模板和非官方URL
+PASS 更新检查入口不联网
+PASS 演示：四个视图、分页、品牌、成员筛选、打印摘要
+PASS 合同日期边界、闰年/月末及50年以上保单计划
+PASS 正式模拟：已缴费期满排除、币种分图、正确原件链接、打印
+PASS 正式模拟：异常行不得显示或统计
+PASS 异常重复合同全部排除而非重复计费
+PASS 正式空表不出现样本
+PASS 旧版或错误表头停止读取
+PASS 表字段类型不匹配拒绝
+PASS 数据服务断开显示修复提示
+PASS 合法文本字段按纯文本呈现，不执行HTML
+PASS SDK空字段返回null仍保留合规记录
+PASS 分页与筛选后直接打印
+PASS 旧客户端提示升级
+PASS 结构分析：一次性缴费保单按币种分别统计
+PASS 结构分析：只有趸交保单时按币种显示且不出现空态
+PASS 窄屏 360px 设备仿真：宽度生效、无页面级横向溢出、四页签可见
+PASS 窄屏 360px 设备仿真：手机卡片操作按钮在视口内、页签为 2 列网格
+PASS 窄屏 360px 设备仿真：四页签切换后无横向溢出且内容正常
+PASS 窄屏 390px 设备仿真：宽度生效、无页面级横向溢出、四页签可见
+PASS 窄屏 390px 设备仿真：手机卡片操作按钮在视口内、页签为 4 列网格
+PASS 窄屏 390px 设备仿真：四页签切换后无横向溢出且内容正常
+PASS SDK批量写入字段格式
+PASS 模拟：不合格不写入
+PASS 模拟：原件依据纠错后仅目标字段变化
+PASS 模拟：未确认保持所有记录
+PASS 模拟：确认后仅移除展示行，未改原件
+PASS 模拟：移除后下一次目录整理不复活
+PASS 模拟：明确恢复且重读原件可重新登记
+共 89 项 PASS（脚本层与浏览器层模拟）
