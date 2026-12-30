@@ -8,6 +8,6 @@
 - [交互演示](../my-policy-keeper-v2.3.2/demo.html) · [下载专家包](../my-policy-keeper-v2.3.2/my-policy-keeper.zip) · [安装与试用说明](../my-policy-keeper-v2.3.2/专家包安装与试用说明.md)
 - [公测发布与固定基线](https://github.com/Chris-Thinking/workbuddy-hub/releases/tag/my-policy-keeper-v2.3.2-beta.1) · [版本历史](./history.html)
 
-此目录的旧版 v1.4.3 demo、ZIP 及说明保留原路径，以免破坏历史引用；它们不再是当前推荐入口。[原历史说明](./README-v1.4.3.md)。
+本目录仅保留当前展示入口、README 和版本历史。旧版 V1.4.3 已完整归档至 [独立版本目录](../my-policy-keeper-v1.4.3/)，原始专家包与演示不再放在这里。
 
 以后更新本入口指向新的独立版本目录，不覆盖历史专家包。不要把个人保单或隐私资料提交到公共仓库。
