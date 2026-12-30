@@ -1,5 +1,5 @@
-模板版本 2026-12-30.3 sha256 fe6564b078c2e76c9318fd972a55d3ce4b52670be4b78feeb1ad5a86b4613cf3 已准备 /var/folders/3t/cmwblgfs20lgbfgf1wtj5cgr0000gp/T/tmpaglhx6tr/deploy/spec.json
-模板版本 2026-12-30.3 sha256 fe6564b078c2e76c9318fd972a55d3ce4b52670be4b78feeb1ad5a86b4613cf3 已准备 /var/folders/3t/cmwblgfs20lgbfgf1wtj5cgr0000gp/T/tmpaglhx6tr/update/update.json
+模板版本 2026-12-30.3 sha256 fe6564b078c2e76c9318fd972a55d3ce4b52670be4b78feeb1ad5a86b4613cf3 已准备 /var/folders/3t/cmwblgfs20lgbfgf1wtj5cgr0000gp/T/tmp_t5qpsd5/deploy/spec.json
+模板版本 2026-12-30.3 sha256 fe6564b078c2e76c9318fd972a55d3ce4b52670be4b78feeb1ad5a86b4613cf3 已准备 /var/folders/3t/cmwblgfs20lgbfgf1wtj5cgr0000gp/T/tmp_t5qpsd5/update/update.json
 说明：以下对话确认、数据服务与文件均为脚本模拟，不代表实机验证通过。
 PASS ZIP 完整性
 PASS 模板一致
@@ -27,6 +27,7 @@ PASS 首次使用AI说明和可选反馈仅首次不重复
 PASS 初始化待确认及确认后最终回复均具备明确的私有工作台入口模板
 PASS 已存在页面只读定位，链接缺失不重建或假报完成
 PASS 创建交付直接依据官方回执而非猜测或静态演示
+PASS 每次整理保单结果报告包含真实工作台链接和零新增分支
 PASS 导入、表头、模板三方契约一致
 PASS 数据库 ID 校验规则统一（prepare 与移除记录边界一致）
 PASS 完整且原件来源正确通过（字段校验，不等于真实PDF核验）
@@ -91,4 +92,4 @@ PASS 模拟：未确认保持所有记录
 PASS 模拟：确认后仅移除展示行，未改原件
 PASS 模拟：移除后下一次目录整理不复活
 PASS 模拟：明确恢复且重读原件可重新登记
-共 89 项 PASS（脚本层与浏览器层模拟）
+共 90 项 PASS（脚本层与浏览器层模拟）

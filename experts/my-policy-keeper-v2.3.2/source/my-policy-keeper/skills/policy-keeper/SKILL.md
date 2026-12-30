@@ -11,7 +11,7 @@ description: "家庭保险大管家操作手册，负责个人空间只读工作
 |---|---|
 | 初始化、继续初始化 | references/onboarding.md、app-source.md、app-build.md、workbench-link.md、reply-templates.md |
 | 打开工作台、查找工作台入口、工作台链接 | references/workbench-link.md、reply-templates.md（仅只读定位，不重建） |
-| 上传、整理新保单、移除、检查目录、修复 | references/records.md、ledger-schema.md；修复工作台时加读 workbench-link.md、reply-templates.md |
+| 上传、整理新保单、移除、检查目录、修复 | references/records.md、ledger-schema.md；整理/导入及修复工作台时加读 workbench-link.md、reply-templates.md |
 | 查保单、找原件、查保费和日期 | references/ledger-schema.md、calculation-rules.md |
 | 检查工作台更新、更新工作台（更新应用） | references/app-update.md、app-source.md、app-build.md |
 | 打印 | references/printable-pdf.md |
@@ -29,4 +29,4 @@ description: "家庭保险大管家操作手册，负责个人空间只读工作
 4. 只收录 PDF 原件：电子保单原版 PDF，或纸质保单的 PDF 扫描件/拍照转存件；不提供手工录入，不设待核对行。导入前必须用 `scripts/validate_import.py` 校验，未通过的不得写入清单。
 5. 首次录入前必须确认页面可用。首次上传前说明资料去向。只在个人空间使用，关闭公开发布。
 6. 操作后核对实际结果。不能把静态页面、预检或模拟结果当作部署完成。
-7. 初始化成功或恢复可用的最终回复必须含一条经核验的真实私有工作台 Markdown 链接；首次待打开确认及客户确认后各显示一次。若缺链接不得声称完成，按 workbench-link.md 回查同一页面；不得为找链接建新表、新页。
+7. 初始化成功或恢复可用的最终回复必须含一条经核验的真实私有工作台 Markdown 链接；首次待打开确认及客户确认后各显示一次；每次整理新保单或导入结果核对完毕后，不论有无新增，均附该工作台入口。若缺链接不得声称完成，按 workbench-link.md 回查同一页面；不得为找链接建新表、新页。

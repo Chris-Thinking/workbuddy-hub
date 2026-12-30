@@ -357,7 +357,7 @@ with tempfile.TemporaryDirectory() as d:
     build_rules=(skill/"references/app-build.md").read_text()
     skill_rules=(skill/"SKILL.md").read_text()
     check("初始化待确认及确认后最终回复均具备明确的私有工作台入口模板",
-          replies.count("[打开家庭保单管理工作台](<真实页面URL>)")==3
+          replies.count("[打开家庭保单管理工作台](<真实页面URL>)")==4
           and "初始化完成（用户确认可用后，必须再次给出入口）" in replies
           and "最终面向客户的回复" in agent and "再次在回复开头显示同一真实私有链接" in onboarding)
     check("已存在页面只读定位，链接缺失不重建或假报完成",
@@ -368,6 +368,14 @@ with tempfile.TemporaryDirectory() as d:
     check("创建交付直接依据官方回执而非猜测或静态演示",
           all(x in build_rules for x in ["KS_WORKBENCH_CREATED","page_id","page.url","KS_USER_REPLY","workbench-link.md"])
           and "不能只留在命令输出" in build_rules)
+    records_rules=(skill/"references/records.md").read_text()
+    import_reply=replies.split("**导入结果**",1)[1].split("**为什么没显示**",1)[0]
+    check("每次整理保单结果报告包含真实工作台链接和零新增分支",
+          "[打开家庭保单管理工作台](<真实页面URL>)" in import_reply
+          and all(x in import_reply for x in ["实际写后重读","全部重复","全部未通过","无新增","原清单保持不变","不虚构链接"])
+          and "每次整理新保单" in agent and "每次整理新保单" in link_rule
+          and "整理/导入及修复工作台时加读 workbench-link.md、reply-templates.md" in skill_rules
+          and "不能为找链接重复导入、重建或公开发布" in records_rules)
     sys.path.insert(0,str(skill/"scripts"))
     import removal_registry as rr
     import check_release as cr
