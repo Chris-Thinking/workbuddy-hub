@@ -11,24 +11,22 @@ WorkBuddy 个人资源库：集中存放我自建的专家、技能、应用与�
 | `apps/` | 应用 / 页面源码 | 同上 |
 | `connectors/` | 连接器配置与脚本（可选） | 同上 |
 
-## 已收录
+## 已收录（当前推荐发布）
 
 | 分类 | 项目 | 入口 | 演示 |
 |---|---|---|---|
-| `experts/` | 家庭保险大管家 · 2.3.2 正式发布候选（安妈的小记录 · 26 列，初始化链接交付，头像与页面 logo 更新） | [experts/my-policy-keeper-v2.3.2/](./experts/my-policy-keeper-v2.3.2/) | [demo.html](./experts/my-policy-keeper-v2.3.2/demo.html) |
-| `experts/` | 家庭保险大管家 · 2.3.1 正式发布候选（安妈的小记录 · 26 列，选定的新头像） | [experts/my-policy-keeper-v2.3.1/](./experts/my-policy-keeper-v2.3.1/) | [demo.html](./experts/my-policy-keeper-v2.3.1/demo.html) |
-| `experts/` | 家庭保险大管家 · 2.3.0 正式发布候选（安妈的小记录 · 26 列，品牌与反馈文案） | [experts/my-policy-keeper-v2.3.0/](./experts/my-policy-keeper-v2.3.0/) | [demo.html](./experts/my-policy-keeper-v2.3.0/demo.html) |
-| `experts/` | 家庭保险大管家 · 2.2.1 预览版（26 列 · 合格保单直接导入 · 移除摘要 · 工作台兼容更新 · 手机适配） | [experts/my-policy-keeper-v2.2.1/](./experts/my-policy-keeper-v2.2.1/) | [demo.html](./experts/my-policy-keeper-v2.2.1/demo.html) |
-| `experts/` | 家庭保险大管家 · 2.2.0 预览版（保留为上一预览：26 列 · PDF 严格导入 · 手机适配） | [experts/my-policy-keeper-v2.2.0/](./experts/my-policy-keeper-v2.2.0/) | [demo.html](./experts/my-policy-keeper-v2.2.0/demo.html) |
-| `experts/` | 家庭保单管理工作台（家庭保险大管家）v1.4.3 | [experts/my-policy-keeper/](./experts/my-policy-keeper/) | [demo.html](./experts/my-policy-keeper/demo.html) |
-| `experts/` | 家庭保险大管家 · 展示版 2.1.0（只收 PDF 原件 · 22 列单表严格导入 · 四页签只读工作台） | [experts/my-policy-keeper-v2.1.0/](./experts/my-policy-keeper-v2.1.0/) | [demo.html](./experts/my-policy-keeper-v2.1.0/demo.html) |
+| `experts/` | 家庭保险大管家 · V2.3.2 Beta 1（首个公开测试版） | [专家入口](./experts/my-policy-keeper/) | [交互演示](./experts/my-policy-keeper-v2.3.2/demo.html) |
 
-- 2.2.1 预览入口（Cloudflare Pages 同步后）：https://workbuddy-hub.pages.dev/experts/my-policy-keeper-v2.2.1/
-- 2.2.1 专家包：[my-policy-keeper.zip](./experts/my-policy-keeper-v2.2.1/my-policy-keeper.zip)，正式安装前请验证旧台账保护及手机原件访问；不要直接覆盖旧版。
-- 2.2.0 预览入口（上一预览）：https://workbuddy-hub.pages.dev/experts/my-policy-keeper-v2.2.0/
-- 在线入口（Cloudflare Pages）：https://workbuddy-hub.pages.dev/experts/my-policy-keeper/
-- 展示版 2.1.0 入口：https://workbuddy-hub.pages.dev/experts/my-policy-keeper-v2.1.0/（旧目录 `experts/my-policy-keeper-v1.1/` 保留原始 1.1.0 及后续版本演进记录）
-- 交互演示备用镜像（jsDelivr）：https://cdn.jsdelivr.net/gh/Chris-Thinking/workbuddy-hub@main/experts/my-policy-keeper/demo.html
+- [在线专家入口](https://workbuddy-hub.pages.dev/experts/my-policy-keeper/)
+- [公测专家包](./experts/my-policy-keeper-v2.3.2/my-policy-keeper.zip) · [GitHub 公测发布](https://github.com/Chris-Thinking/workbuddy-hub/releases/tag/my-policy-keeper-v2.3.2-beta.1)
+- [版本历史](./experts/my-policy-keeper/history.html)：历史代码、演示和安装包归档，不作为推荐入口。
+
+## 版本管理
+
+- 每款专家固定一个公开入口 `experts/<expert-name>/index.html`，只推荐当前发布版。
+- 发布时建立独立版本目录 `experts/<expert-name>-v<version>/`，冻结已发布文件并使用带专家名的 Git Tag 与 GitHub Release 保存基线；测试版标为 Pre-release。
+- 此次基线：`my-policy-keeper-v2.3.2-beta.1`，源码固定在 `050e493f67ef05acfa456a2dc43d6d97d3834424`；专家包内部版本仍为 `2.3.2`。
+- 后续发布新版本仅更新当前入口和目录索引，保留历史版本的源码、包及直接访问路径。不静默覆盖已发布专家包。
 
 ## 约定
 
