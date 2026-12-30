@@ -12,6 +12,8 @@ SCHEMA = "policy-display/v4"
 VERSION_RE = r"20\d\d-\d\d-\d\d\.\d+"
 # 与 removal_registry.py 的 DATABASE_ID_RE 及 valid_database_id 保持一致（8–64 位，字母或数字开头）。
 DATABASE_ID_RE = r"[A-Za-z0-9][A-Za-z0-9_-]{7,63}"
+# 安妈头像（平台托管图）：模板左上角 logo 引用，创建 spec 需作为可信图片地址一并提交。
+LOGO_IMAGE_URL = "https://workbuddy-space-static.codebuddy.work/image/Bd168dnL6pi9NbhL4Cr2Z3.png"
 
 
 def valid_database_id(value):
@@ -107,6 +109,8 @@ def prepare(template, target, parent_id, space_id, database_id=None, expected_sh
                 "space_id": space_id,
                 "parent_id": parent_id,
             }
+            if LOGO_IMAGE_URL in html:
+                spec["trusted_image_urls"] = [LOGO_IMAGE_URL]
             (target / "spec.json").write_text(json.dumps(spec, ensure_ascii=False, indent=2), encoding="utf-8")
         else:
             meta = {"version": contract["version"], "schema": contract["schema"], "database_id": database_id}

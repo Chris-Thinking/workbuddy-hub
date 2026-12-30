@@ -1,6 +1,6 @@
 {
   "format": "policy-workbench-release/v1",
-  "template_version": "2026-12-30.3",
+  "template_version": "2026-12-30.4",
   "schema": "policy-display/v4",
   "fields": [
     "记录 ID",
@@ -32,9 +32,9 @@
   ],
   "minimum_expert_version": "2.2.1",
   "template_url": "https://workbuddy-hub.pages.dev/experts/my-policy-keeper-v2.3.2/demo.html",
-  "template_sha256": "fe6564b078c2e76c9318fd972a55d3ce4b52670be4b78feeb1ad5a86b4613cf3",
+  "template_sha256": "969c041a7854d196acce6d29eeba172d37ca0be86f4326bee383448e3ae7fc8f",
   "changes": [
     "专家包补齐初始化及找回工作台的私有入口链接；工作台模板不变",
-    "保留四页签、移动端、原件入口与原数据契约"
+    "左上角「保」字方块图标更换为安妈头像；专家头像更新为头像适配近景版"
   ]
 }

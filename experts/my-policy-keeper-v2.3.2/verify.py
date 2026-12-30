@@ -197,7 +197,7 @@ with tempfile.TemporaryDirectory() as d:
               for p in pkg.rglob("*") if p.is_file() and p.name != "MANIFEST.json"}
     check("MANIFEST 与包内文件一致", actual == manifest["files"])
     avatar=(pkg/"avatars/expert.png").read_bytes()
-    check("已选头像完整且为512×512 PNG", sha(avatar)=="560c5c93b6079e1ac19a33e3dba5540fac4f79e668246fc3b8fbf7860c3247fd" and avatar[:8]==b"\x89PNG\r\n\x1a\n" and struct.unpack(">II",avatar[16:24])==(512,512))
+    check("已选头像完整且为512×512 PNG", sha(avatar)=="60abddecd2e50735c966cc7e4bc2a004bd7e90bbc311236b9753cbe7f64472f5" and avatar[:8]==b"\x89PNG\r\n\x1a\n" and struct.unpack(">II",avatar[16:24])==(512,512))
     check("ZIP 条目与 MANIFEST 一致", names == sorted(["my-policy-keeper/MANIFEST.json"] +
                                                      ["my-policy-keeper/" + k for k in actual]))
 
@@ -219,7 +219,9 @@ with tempfile.TemporaryDirectory() as d:
     prod = (build / "index.html").read_text()
     check("正式模板无示例", 'id="seed"' not in prod and "data-mode=\"demo\"" not in prod
           and not re.search(r'"demo\d+"', prod) and spec["space_id"] == "test_space"
-          and spec["parent_id"] == "test_folder")
+          and spec["parent_id"] == "test_folder"
+          and spec.get("trusted_image_urls") == [prep.LOGO_IMAGE_URL]
+          and f'url("{prep.LOGO_IMAGE_URL}")' in prod)
     orig = template.read_text()
     import base64
     pdf_match=re.search(r'<script type="application/json" id="demo-policy-pdf">(.*?)</script>', orig, re.S)
@@ -346,6 +348,12 @@ with tempfile.TemporaryDirectory() as d:
           and "微信搜索关注" not in template.read_text()
           and "安爸" not in template.read_text()
           and json.loads((pkg/".codebuddy-plugin/plugin.json").read_text())["author"]["name"]=="安妈的小记录")
+    check("演示/生产页左上角 logo 使用托管头像图片而非「保」字方块",
+          "el('div','logo','保')" not in template.read_text()
+          and "el('div','logo')" in template.read_text()
+          and '.logo{width:52px;height:52px;border-radius:14px;flex:0 0 auto;overflow:hidden;' in template.read_text()
+          and f'background:#f7ede0 url("{prep.LOGO_IMAGE_URL}") center/cover no-repeat;' in template.read_text()
+          and 'data:image/png;base64' not in template.read_text())
     replies=(skill/"references/reply-templates.md").read_text()
     agent=(pkg/"agents/my-policy-keeper.md").read_text()
     check("首次使用AI说明和可选反馈仅首次不重复",
@@ -458,7 +466,7 @@ with tempfile.TemporaryDirectory() as d:
         check("当前发行版本发布清单与仓库最新清单一致（不约束历史版本目录）", latest_path.read_bytes()==rel_path.read_bytes())
     cr_args=("2026-12-29.10","2.2.1",prep.SCHEMA,prep.FIELDS)
     check("检查工作台仅在候选HTML验证后可更新",cr.check(rel,*cr_args)["status"]=="NEEDS_TEMPLATE_VERIFICATION" and cr.check(rel,*cr_args,template.read_text())["status"]=="AVAILABLE")
-    check("相同版本不更新、更旧不降级",cr.check(rel,rel["template_version"],"2.2.1",prep.SCHEMA,prep.FIELDS)["status"]=="CURRENT" and cr.check(rel,"2026-12-30.4","2.2.1",prep.SCHEMA,prep.FIELDS)["status"]=="OLDER")
+    check("相同版本不更新、更旧不降级",cr.check(rel,rel["template_version"],"2.2.1",prep.SCHEMA,prep.FIELDS)["status"]=="CURRENT" and cr.check(rel,"2026-12-30.5","2.2.1",prep.SCHEMA,prep.FIELDS)["status"]=="OLDER")
     check("旧专家及不同契约拒绝更新",cr.check(rel,"2026-12-29.10","2.2.0",prep.SCHEMA,prep.FIELDS)["status"]=="EXPERT_UPGRADE_REQUIRED" and cr.check(dict(rel,schema="policy-display/v5"),*cr_args)["status"]=="SCHEMA_INCOMPATIBLE")
     try:cr.check(dict(rel,template_sha256="f"*64),*cr_args,template.read_text());tampered=False
     except ValueError:tampered=True
