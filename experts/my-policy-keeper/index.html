@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>家庭保单管理工作台 · V2.3.10 Beta 1</title>
+<title>家庭保单管理工作台 · 2.3.8</title>
 <style>
   :root { --bg:#f5f3ee; --ink:#242e2a; --ink2:#46544d; --brand:#b34236; --line:#d3d7cc; --card:#fffdf9; }
   * { box-sizing: border-box; }
@@ -40,26 +40,25 @@
 <div class="wrap">
   <div class="top"><a href="../">← 返回专家目录</a></div>
   <div class="brand">安妈的小记录 · 家庭管理专家系列</div>
-  <h1>家庭保单管理工作台 · V2.3.10 Beta 1</h1>
-  <p class="sub">工作台更新测试候选 · 模板 2027-01-01.2 · 只读展示 · PDF 严格导入 · 尚未提交本版 WorkBuddy 市场审核</p>
+  <h1>家庭保单管理工作台 · 2.3.8</h1>
+  <p class="sub">模板 2026-12-30.5 · 契约 policy-display/v4（26 列单表）· 只读展示 · 明确整理即授权导入 · 移除须确认</p>
 
   <div class="panel">
-    <span class="tag">V2.3.10 Beta 1 · 工作台更新测试</span>
-    <h2>先建空工作台，再从 PDF 原件导入资料完整的保单</h2>
+    <span class="tag">只收 PDF 原件 · 严格导入版</span>
+    <h2>V2.3.8 审核提交版：先建空工作台，再从 PDF 原件导入资料完整的保单</h2>
     <p>一个只读工作台读取一份 26 列的「保单清单」，只收录电子保单原版 PDF 或纸质保单的 PDF 扫描件/拍照转存件：四个页签（保单清单 / 缴费计划 / 结构分析 / 保单重要日期），按家人和险种查保单、查合同保费与主险金额、看未来 12 个月缴费日历与保费结构、打开原件。不提供手工录入，不设待核对；资料不全或不符合导入规则的保单不导入、不显示，管家在对话里说明原因。原件永远只读。</p>
     <div class="links">
-      <a class="btn primary" href="./versions/v2.3.10/demo.html">打开交互演示</a>
-      <a class="btn" href="./versions/v2.3.10/my-policy-keeper.zip">下载公测专家包（V2.3.10）</a>
-      <a class="btn" href="./versions/v2.3.10/专家包安装与试用说明.md">安装与试用说明</a>
-      <a class="btn" href="https://github.com/Chris-Thinking/workbuddy-hub/releases/tag/my-policy-keeper-v2.3.10-beta.1">GitHub 公测发布</a>
+      <a class="btn primary" href="./versions/v2.3.8/demo.html">打开交互演示</a>
+      <a class="btn" href="./versions/v2.3.8/my-policy-keeper.zip">下载专家包（v2.3.8）</a>
+      <a class="btn" href="./versions/v2.3.8/专家包安装与试用说明.md">安装与试用说明</a>
     </div>
     <ul class="list">
-      <li><b>交互演示</b> <code>demo.html</code>：16 条虚构示例，只读；模板版本 2027-01-01.2（四页签，无「标记」列）</li>
-      <li><b>专家包</b> <code>my-policy-keeper.zip</code>：v2.3.10（模板 2027-01-01.2），约 428 KB，包内 <code>MANIFEST.json</code> 列出全部 sha256</li>
+      <li><b>交互演示</b> <code>demo.html</code>：16 条虚构示例，只读；模板版本 2026-12-30.5（四页签，无「标记」列）</li>
+      <li><b>专家包</b> <code>my-policy-keeper.zip</code>：v2.3.8（模板 2026-12-30.5），约 427 KB，包内 <code>MANIFEST.json</code> 列出全部 sha256</li>
       <li><b>旧数据</b>：检测到旧版 20 / 22 / 23 列清单或旧页面时不写入、不迁移、不覆盖，先向你说明。同一专家标识，不直接覆盖正在使用的旧版。</li>
-      <li><b>验收状态</b>：脚本及浏览器回归见本版验证记录（含 360px/390px 设备仿真）；91 项脚本与浏览器模拟验证通过；当前公测未完成 WorkBuddy 市场审核。</li>
+      <li><b>验收状态</b>：脚本及浏览器回归见本版验证记录（含 360px/390px 设备仿真）；V2.3.8 已提交 WorkBuddy 后台评审，尚未确认通过或上架。</li>
       <li><b>口径说明</b>：缴费计划按合同首次缴费日期、频率、期满日与保障截止日推算，以保单原件为准；结构分析只统计仍在合同保障与缴费期内的期交保单，趸交不计入年化</li>
-      <li><b>工作台更新</b>：本次公测面向首次安装；既有工作台升级、迁移暂不纳入公测范围，勿覆盖原数据。</li>
+      <li><b>工作台更新</b>：底部显示当前版本；在专家对话中说「检查工作台更新」，兼容新版才允许更新，保留清单与原件。</li>
       <li><b>导入规则</b>：只收电子保单或纸质保单的 PDF 原件；导入前逐条校验（必填、日期、缴费、金额、PDF 链接、来源、去重），不通过的保单不写入清单、不显示，仅在回复中说明原因</li>
       <li><b>首次上传前</b>：请确认家人授权并自行备份原件；需要脱敏时另存副本，保留合同必需证据</li>
     </ul>

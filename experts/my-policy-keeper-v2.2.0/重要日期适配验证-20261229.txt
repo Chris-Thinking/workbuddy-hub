@@ -1,6 +1,0 @@
-{"width": 390, "height": 317, "errors": [], "datesIdentical": true, "version": "old"}
-{"width": 320, "height": 113, "errors": [], "datesIdentical": true, "version": "new"}
-{"width": 390, "height": 88, "errors": [], "datesIdentical": true, "version": "new"}
-{"width": 430, "height": 88, "errors": [], "datesIdentical": true, "version": "new"}
-{"width": 768, "height": 67, "errors": [], "datesIdentical": true, "version": "new"}
-{"width": 1280, "height": 59, "errors": [], "datesIdentical": true, "version": "new"}

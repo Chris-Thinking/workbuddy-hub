@@ -1,3 +1,0 @@
-🔍 Validating expert package: /tmp/wb-v231-check.S0YDaO/plugins/marketplaces/my-experts/plugins/my-policy-keeper
-
-✅ Expert package is valid!

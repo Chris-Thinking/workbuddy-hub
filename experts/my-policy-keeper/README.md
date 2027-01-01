@@ -1,13 +1,11 @@
-# 家庭保险大管家 · 当前推荐开发者测试入口
+# 家庭保险大管家 · 当前审核提交版
 
 安妈的小记录 · 家庭管理专家系列。
 
-**V2.3.10 Beta 1**：工作台更新测试候选；模板 2027-01-01.2，26列只读契约不变，未提交本版 WorkBuddy 市场审核。
+**V2.3.8** 已提交 WorkBuddy 后台审核，未确认通过或上架；模板 2026-12-30.5，26 列只读契约。
 
 - [在线专家入口](https://workbuddy-hub.pages.dev/experts/my-policy-keeper/)
-- [交互演示](./versions/v2.3.10/demo.html) · [下载候选专家包](./versions/v2.3.10/my-policy-keeper.zip) · [安装与试用说明](./versions/v2.3.10/专家包安装与试用说明.md)
-- [GitHub 开发者测试基线](https://github.com/Chris-Thinking/workbuddy-hub/releases/tag/my-policy-keeper-v2.3.10-beta.1) · [版本历史](./history.html)
+- [交互演示](./versions/v2.3.8/demo.html) · [下载审核提交专家包](./versions/v2.3.8/my-policy-keeper.zip) · [安装与试用说明](./versions/v2.3.8/专家包安装与试用说明.md)
+- [开发与版本历史](./history.html)
 
-固定目录只保留导航，不放重复 ZIP。历史版本不覆盖。请勿提交个人保单或隐私资料到公共仓库。
-
-后台提交评审的专家包为 [V2.3.8](./versions/v2.3.8/)，当前 V2.3.10 仅为远端工作台更新测试候选；不混淆。旧版对外链接保留真实静态目录，不设置转发。
+开发源码在 source/；版本冻结在 versions/，V2.3.10 为 UI 开发测试归档，并非正式远端更新版本。固定更新清单当前回指 V2.3.8；保留其实际外链及 V2.3.2 头像单文件依赖，不保留其他未上架版本的独立旧地址目录、不设置转发。新版本须确认上架后才切换正式更新入口。请勿提交个人保单或隐私资料到公共仓库。
