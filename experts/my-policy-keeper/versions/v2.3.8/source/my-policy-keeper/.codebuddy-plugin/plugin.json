@@ -1,0 +1,63 @@
+{
+  "name": "my-policy-keeper",
+  "version": "2.3.8",
+  "description": "Builds a private read-only family policy display from original PDFs, imports validated records, and helps users find original files. After explicit confirmation, removed policies' exclusive PDFs may be moved to a private policy recycle folder. Never edits or permanently deletes original files.",
+  "author": {
+    "name": "安妈的小记录"
+  },
+  "agents": [
+    "./agents/my-policy-keeper.md"
+  ],
+  "skills": [
+    "./skills/policy-keeper"
+  ],
+  "expertType": "agent",
+  "agentName": "my-policy-keeper",
+  "displayName": {
+    "en": "Family Insurance Steward",
+    "zh": "家庭保险大管家"
+  },
+  "profession": {
+    "en": "AI Family Policy Organizer",
+    "zh": "AI 家庭保单整理助手"
+  },
+  "displayDescription": {
+    "zh": "安妈的小记录出品。AI 协助整理电子保单，工作台可以查看家庭保单分析，缴费计划，结构分析和保费日历。",
+    "en": "From Anma’s Notes. AI helps organize electronic policy documents. View family policy analysis, payment plans, coverage structure and a premium calendar in your workbench."
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "08-FinanceInvestment",
+  "defaultInitPrompt": {
+    "zh": "帮我初始化家庭保单管理工作台",
+    "en": "Help me set up the family policy workbench"
+  },
+  "plugin": "my-policy-keeper",
+  "tags": [
+    {
+      "en": "Family Policies",
+      "zh": "家庭保单"
+    },
+    {
+      "en": "Policy Management",
+      "zh": "保单管理"
+    },
+    {
+      "en": "Policy List",
+      "zh": "保单清单"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "帮我初始化家庭保单管理工作台",
+      "en": "Help me set up the family policy workbench"
+    },
+    {
+      "zh": "整理新保单",
+      "en": "Organize new policy PDFs"
+    },
+    {
+      "zh": "更新保单数据",
+      "en": "Update policy data"
+    }
+  ]
+}

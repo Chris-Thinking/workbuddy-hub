@@ -7,7 +7,7 @@
 
 ```
 experts/<expert-name>/index.html               # 稳定展示入口
-experts/<expert-name>-v<version>/              # 冻结的版本目录
+experts/<expert-name>/versions/v<version>/      # 冻结的版本目录
 ├── README.md
 ├── demo.html
 ├── <expert-name>.zip
@@ -16,3 +16,5 @@ experts/<expert-name>-v<version>/              # 冻结的版本目录
 ```
 
 英文小写 + 短横线命名。发布新版本时更新稳定入口和专家目录，保持历史版本不变，Git Tag 和 GitHub Release 记录公测或正式基线。
+
+旧版根路径作为真实静态兼容目录保留。不在旧路径开发；V2.3.8 为提交审核基线，V2.3.10 为工作台更新测试候选。

@@ -1,0 +1,42 @@
+{
+  "format": "policy-workbench-release/v1",
+  "template_version": "2026-12-30.2",
+  "schema": "policy-display/v4",
+  "fields": [
+    "记录 ID",
+    "保单号",
+    "保险公司",
+    "产品名称",
+    "主险类型",
+    "投保人",
+    "主险被保人",
+    "家庭称呼",
+    "生效日期",
+    "保障期间原文",
+    "保障截止日期",
+    "缴费方式",
+    "缴费频率",
+    "首次缴费日期",
+    "缴费期间原文",
+    "缴费期满日期",
+    "合同每期总保费",
+    "币种",
+    "金额名称",
+    "金额数值",
+    "保障摘要",
+    "文件标识",
+    "原件名称",
+    "页码或位置",
+    "来源",
+    "备注"
+  ],
+  "minimum_expert_version": "2.2.1",
+  "template_url": "https://workbuddy-hub.pages.dev/experts/my-policy-keeper-v2.2.1/demo.html",
+  "template_sha256": "543238c36483a2545a0cb18eaa4de32daa9cb6ee20e0fe48102baf5ba951fb7f",
+  "changes": [
+    "手机端保单及日期紧凑列表保留",
+    "显示当前工作台版本及检查更新引导",
+    "修正固定缴费期间与期满日期冲突的异常展示",
+    "结构分析按币种分别统计一次性缴费（趸交）保单数量"
+  ]
+}

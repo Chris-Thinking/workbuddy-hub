@@ -1,0 +1,11 @@
+
+lint_page_quality.py
+MINDX_PAGE_QUALITY_OK
+MINDX_PAGE_QUALITY_WARN PQ110 script#2: 内联脚本含 ES6+ 语法（let/const、箭头函数(=>)、async/await、展开运算符(...)），老 webview 可能不兼容；如需最大兼容请改用 var/function（不阻塞上传）
+MINDX_PAGE_QUALITY_WARN PQ107 _state: 关联 database 但 query/addRecord 的错误处理未见用户可见提示（仅 console），失败时用户无感知，建议加错误态提示
+MINDX_PAGE_QUALITY_WARN PQ204 _mobile: 2 处 width/min-width 写死超过 480px（最大 1190px），窄屏可能横向溢出；建议改 max-width + 百分比 / min() / clamp()
+exit_code=0
+
+lint_database_sdk_usage.py (现有只读 CSV SDK 模式；合成26列契约)
+MINDX_DBSDK_LINT_OK
+exit_code=0

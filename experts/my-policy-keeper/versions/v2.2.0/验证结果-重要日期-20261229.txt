@@ -1,0 +1,63 @@
+说明：以下对话确认、数据服务与文件均为脚本模拟，不代表实机验证通过。
+PASS ZIP 完整性
+PASS 模板一致
+PASS MANIFEST 与包内文件一致
+PASS ZIP 条目与 MANIFEST 一致
+PASS 版本比较按数字（.10 > .9，相同不算更新）
+模板版本 2026-12-29.10 sha256 bacf516f100ee49705673462d49dbfe2b58b021660f7e61e60152063e4902d6d 已准备 <隔离测试目录>/deploy/spec.json
+PASS 空表 26 列且无「标记」列
+PASS 正式模板无示例
+PASS 演示PDF合法且正式模板完全移除样本
+PASS 拒绝旧契约
+PASS 拒绝非只读契约
+PASS 拒绝外部脚本注入
+PASS 拒绝网络请求注入
+PASS 拒绝哈希不符
+PASS 拒绝缺少定位参数
+PASS 拒绝已存在的目标目录
+KS_WORKBENCH_DRYRUN_OK {"mode":"data_page","entities":["policies"],"data_tables":[],"entry_html":"index.html","warnings":["quality index.html PQ110 script#2: 内联脚本含 ES6+ 语法（let/const、箭头函数(=>)、async/await、展开运算符(...)），老 webview 可能不兼容；如需最大兼容请改用 var/function（不阻塞上传）","quality index.html PQ107 _state: 关联 database 但 query/addRecord 的错误处理未见用户可见提示（仅 console），失败时用户无感知，建议加错误态提示","quality index.html PQ204 _mobile: 2 处 width/min-width 写死超过 480px（最大 1190px），窄屏可能横向溢出；建议改 max-width + 百分比 / min() / clamp()"],"quality_acked":[]}
+KS_WORKBENCH_CREATED {"mode":"data_page","page_id":"mock_page","page":{"id":"mock_page","url":"https://workbuddy.cn/space/d/mock_page"},"url":"https://workbuddy.cn/space/d/mock_page","publish_url":"","placement":{"space_id":"test_space","parent_id":"test_folder","source":"explicit"},"databases":{"policies":{"id":"mock_db_123456789012345678","url":""}},"existing_databases":[],"native_context":{},"data_tables":{},"native_relations":{},"verification":{},"actions":[],"upgraded":false,"version":null,"backend_saved":false,"relations":{"confirmed":["mock_db_123456789012345678"],"linked":["mock_db_123456789012345678"],"missing":[],"unverified":[]},"mount_failures":[],"seeds":[],"warnings":["quality index.html PQ110 script#2: 内联脚本含 ES6+ 语法（let/const、箭头函数(=>)、async/await、展开运算符(...)），老 webview 可能不兼容；如需最大兼容请改用 var/function（不阻塞上传）","quality index.html PQ107 _state: 关联 database 但 query/addRecord 的错误处理未见用户可见提示（仅 console），失败时用户无感知，建议加错误态提示","quality index.html PQ204 _mobile: 2 处 width/min-width 写死超过 480px（最大 1190px），窄屏可能横向溢出；建议改 max-width + 百分比 / min() / clamp()"],"quality_acked":[]}
+KS_USER_REPLY	数据页「家庭保单管理工作台」已创建，已确认关联 1 张数据表，点击查看：https://workbuddy.cn/space/d/mock_page
+PASS 模拟部署替换真实格式 ID
+模板版本 2026-12-29.10 sha256 bacf516f100ee49705673462d49dbfe2b58b021660f7e61e60152063e4902d6d 已准备 <隔离测试目录>/update/update.json
+PASS 更新模式替换绑定 ID 且不生成创建 spec
+PASS 插件、MANIFEST 和模板版本一致
+PASS 导入、表头、模板三方契约一致
+PASS 完整且原件来源正确通过（字段校验，不等于真实PDF核验）
+PASS 字段缺失即拒绝，即便该字段允许留空
+PASS 拒绝非文本值、非UUID和额外标记
+PASS 非PDF、错误链接、手工来源拒绝
+PASS 空称呼允许，合同事实不允许空
+PASS 同合同多人不重复、称呼与人数一致
+PASS 未提供期满日期的普通期交拒绝
+PASS 终身缴费需明确且保障终身
+PASS 趸交的正常不适用字段允许空
+PASS 拒绝非法日期、终身带截止及期满倒置
+PASS 金额边界与格式校验
+PASS 同公司同号同期仅登记一次
+PASS 同合同相互矛盾候选均拒绝
+PASS 不同公司同号不是重复
+PASS 已登记合同及大小写UUID不重复
+PASS 同PDF不同合同明确页码允许
+PASS 同PDF没有区分位置或位置相同不写入
+PASS 现有表损坏/重复时停止导入
+PASS CLI混合批次只返回合格记录及拒绝原因
+PASS 演示：四个视图、分页、品牌、成员筛选、打印摘要
+PASS 合同日期边界、闰年/月末及50年以上保单计划
+PASS 正式模拟：已缴费期满排除、币种分图、正确原件链接、打印
+PASS 正式模拟：异常行不得显示或统计
+PASS 异常重复合同全部排除而非重复计费
+PASS 正式空表不出现样本
+PASS 旧版或错误表头停止读取
+PASS 表字段类型不匹配拒绝
+PASS 数据服务断开显示修复提示
+PASS 合法文本字段按纯文本呈现，不执行HTML
+PASS SDK空字段返回null仍保留合规记录
+PASS 分页与筛选后直接打印
+PASS 旧客户端提示升级
+PASS SDK批量写入字段格式
+PASS 模拟：不合格不写入
+PASS 模拟：原件依据纠错后仅目标字段变化
+PASS 模拟：未确认保持所有记录
+PASS 模拟：确认后仅移除展示行，未改原件
+共 56 项 PASS（脚本层与浏览器层模拟）

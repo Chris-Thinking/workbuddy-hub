@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>家庭保险大管家 · 家庭保单管理工作台</title>
+<style>
+  :root { --bg:#FBF7F3; --ink:#2B2622; --ink2:#5C534B; --brand:#D4453A; --line:#E2D5C9; --card:#FFFFFF; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font-family: "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+         line-height:1.7; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 56px 24px 72px; }
+  .top { font-size:13px; margin-bottom:26px; }
+  .top a { color:var(--ink2); text-decoration:none; }
+  .top a:hover { color:var(--brand); }
+  .brand { color:var(--brand); font-weight:600; letter-spacing:.08em; font-size:15px; }
+  h1 { font-size: 34px; margin: 14px 0 8px; letter-spacing:.01em; }
+  .sub { color:var(--ink2); margin: 0 0 32px; font-size:15px; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:18px;
+           padding:28px 28px 26px; box-shadow: 0 2px 10px rgba(43,38,34,.04); }
+  .tag { display:inline-block; font-size:12px; color:var(--brand); border:1px solid #F0C9C3;
+         background:#FDF3F1; border-radius:999px; padding:2px 10px; margin-bottom:12px; }
+  .panel h2 { font-size:22px; margin:0 0 10px; }
+  .panel p { margin:0 0 6px; color:var(--ink2); font-size:14.5px; }
+  .links { margin-top:20px; display:flex; flex-wrap:wrap; gap:10px; }
+  .btn { display:inline-block; font-size:14px; padding:9px 18px; border-radius:10px;
+         text-decoration:none; border:1px solid var(--line); color:var(--ink); background:#fff; }
+  .btn.primary { background:var(--brand); border-color:var(--brand); color:#fff; }
+  .list { margin:18px 0 0; padding:0; list-style:none; font-size:14px; color:var(--ink2); }
+  .list li { padding:7px 0; border-top:1px dashed var(--line); }
+  .list li:first-child { border-top:none; }
+  .list b { color:var(--ink); font-weight:600; }
+  .note { margin-top:36px; color:var(--ink2); font-size:13px; border-top:1px solid var(--line); padding-top:18px; }
+  .note code { background:#F3ECE5; padding:1px 6px; border-radius:5px; font-size:12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="../">← 返回专家目录</a></div>
+  <div class="brand">安妈的小记录</div>
+  <h1>家庭保单管理工作台</h1>
+  <p class="sub">专家名：家庭保险大管家 · 演示 / 安装包 / 说明都在本目录</p>
+
+  <div class="panel">
+    <span class="tag">专家 · 保险</span>
+    <h2>一句话搭好，之后传保单就能管</h2>
+    <p>装好先带你初始化：建「家庭保单」文件夹、传保单、建《保单清单》与打印版、按 demo 部署只读页面；之后传保单自动录入、改保单、查保费保额，清单每次变动都同步打印版 PDF，说「更新应用」即可同步最新演示页。</p>
+    <div class="links">
+      <a class="btn primary" href="./demo.html">打开交互演示</a>
+      <a class="btn" href="./my-policy-keeper.zip">下载专家包（v1.4.3）</a>
+      <a class="btn" href="./专家包安装与试用说明.md">安装与试用说明</a>
+    </div>
+    <ul class="list">
+      <li><b>交互演示</b> <code>demo.html</code>：16 条示例保单，只读，不保存任何输入</li>
+      <li><b>专家包</b> <code>my-policy-keeper.zip</code>：v1.4.3，约 0.5 MB</li>
+      <li><b>安装说明</b> <code>专家包安装与试用说明.md</code>：安装口令与试用清单</li>
+    </ul>
+  </div>
+
+  <div class="note">
+    演示页为示例数据，仅作界面与交互展示；要在自己家的保单上搭同款工作台，请按《家庭保单管理工作台 · 使用步骤》在电脑版 WorkBuddy 里操作，或装「家庭保险大管家」专家包带做。
+    <br>© 安妈的小记录 · 保留所有权利。
+  </div>
+</div>
+</body>
+</html>
