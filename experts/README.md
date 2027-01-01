@@ -2,7 +2,7 @@
 
 专家目录：每款专家只有一个当前推荐发布入口；版本目录独立归档。
 
-- [家庭保险大管家 · V2.3.2 Beta 1](./my-policy-keeper/)（首次公开测试版）
+- [家庭保险大管家 · V2.3.10 Beta 1](./my-policy-keeper/)（工作台更新测试候选，未提交市场审核）
 - [版本历史](./my-policy-keeper/history.html)
 
 ```

@@ -1,6 +1,6 @@
 {
   "format": "policy-workbench-release/v1",
-  "template_version": "2026-12-30.5",
+  "template_version": "2027-01-01.2",
   "schema": "policy-display/v4",
   "fields": [
     "记录 ID",
@@ -31,11 +31,11 @@
     "备注"
   ],
   "minimum_expert_version": "2.2.1",
-  "template_url": "https://workbuddy-hub.pages.dev/experts/my-policy-keeper-v2.3.2/demo.html",
-  "template_sha256": "dae48846dcd5e0b2facfc5f92318a2f25c2892cb3bf6f02f4e4ac425fc5cb712",
+  "template_url": "https://workbuddy-hub.pages.dev/experts/my-policy-keeper-v2.3.10/demo.html",
+  "template_sha256": "021d3fbf7293fc0474a0f6831af29c068c3a901d3080b1a2add08194ada8adaa",
   "changes": [
-    "专家包补齐初始化及找回工作台的私有入口链接",
-    "左上角「保」字方块图标更换为安妈头像；专家头像更新为头像适配近景版",
-    "左上角头像改用 GitHub 仓库内头像文件（workbuddy-hub.pages.dev 地址）；工作台模板 2026-12-30.5"
+    "安妈 WorkBuddy UI V1.2：统一品牌 Banner、暖纸/白卡/森林绿/砖红视觉及移动端适配",
+    "表头对齐、保单关键信息层级、缴费日历和主险金额单位展示优化",
+    "保持 26 列 policy-display/v4、原业务脚本、绑定和数据不变；不迁移、不修改保单"
   ]
 }
